@@ -38,6 +38,58 @@
     '.kpb-tags span:before{content:"#";color:#C59B8E;margin-right:2px}',
     'html.kpdp-on .xans-product-detail #actionCart{border:1px solid #263D40 !important;color:#263D40 !important;background:#fff !important;border-radius:999px !important}',
     'html.kpdp-on .xans-product-detail .action-buy{background:#263D40 !important;border-color:#263D40 !important;color:#F5F1E8 !important;border-radius:999px !important}',
+    /* v30: 배경·가격·옵션·버튼·카카오 배너 (초안 S20 기준) */
+    'html.kpdp-on body,html.kpdp-on #wrap,html.kpdp-on #header,html.kpdp-on #header>.inner,html.kpdp-on .xans-product-detail .infoArea,html.kpdp-on .ec-base-tab .menu-inner{background:#FAF7F1 !important}',
+    '.kpb-price{display:flex !important;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:22px 0 6px !important;padding:0 !important;border:0 !important}',
+    'html.kpdp-on .xans-product-detail .productArea{border:0 !important;padding-bottom:0 !important;margin-bottom:0 !important}',
+    '.kpb-price .discount_rate{display:none !important}',
+    '.kpb-price .product_price_css{order:1;font-size:28px !important;font-weight:700 !important;color:#292E2E !important;letter-spacing:-.02em}',
+    '.kpb-price .product_price_css *{font-size:inherit !important;font-weight:inherit !important;color:inherit !important}',
+    '.kpb-price .product_custom_css{order:2;font-size:16px !important;color:#727977 !important;font-weight:400 !important;text-decoration:line-through}',
+    'html.kpdp-on #optionG .wp-opt-wrap>.title{display:none !important}',
+    'html.kpdp-on #optionG .wp-opt-wrap .opt-drop{display:block !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]{display:flex !important;flex-direction:column;gap:12px;padding:0 !important;border:0 !important;background:transparent !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li{flex-direction:row !important;align-items:center;justify-content:space-between;padding:18px 20px !important;border:1px solid #E8E4DA !important;border-radius:10px !important;background:transparent !important;box-shadow:none !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li:hover{background:#fff !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li.ec-product-selected{border-color:#263D40 !important;box-shadow:inset 0 0 0 1px #263D40 !important;background:transparent !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li::before,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li::after,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-badge{display:none !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .opt-title{display:flex !important;align-items:center;justify-content:space-between;width:100% !important;font-size:15px !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-name{font-size:15px !important;font-weight:500 !important;color:#292E2E !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .opt-amounts{margin:0 !important;padding:0 !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-orig,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-rate,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .unit-price{display:none !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .opt-total-price{font-size:15px !important;font-weight:700 !important;color:#292E2E !important}',
+    'html.kpdp-on #optionG .productSet,html.kpdp-on #optionG .productSet .title,html.kpdp-on #optionG .productSet ul.product,html.kpdp-on #optionG #totalPrice,html.kpdp-on #optionG .wp-opt-box3{background:transparent !important}',
+    'html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
+    'html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn>#actionCart,html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn>.action-buy{height:58px !important;width:100% !important;margin:0 !important;font-size:16px !important;font-weight:700 !important;display:flex !important;align-items:center;justify-content:center}',
+    'html.kpdp-on .xans-product-detail .productAction .action-buy *{color:#F5F1E8 !important;font-size:16px !important;font-weight:700 !important}',
+    '.kpb-kakao{list-style:none;margin:12px 0 4px !important;padding:0 !important}',
+    '.kpb-kakao img{display:block;width:100%;height:auto;border-radius:10px}',
+    /* v30: 리뷰 (초안 사용 후기) */
+    '.kprv{padding:56px 0 24px;font-family:inherit}',
+    '.kprv .ey{font-size:12px;font-weight:800;letter-spacing:.18em;color:#9CB2A9;text-transform:uppercase}',
+    '.kprv .h2{font-size:32px;font-weight:700;color:#263D40;letter-spacing:-.02em;margin-top:10px}',
+    '.kprv .g{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;margin-top:36px;align-items:start}',
+    '.kprv .sc{font-size:64px;font-weight:700;color:#263D40;line-height:1}',
+    '.kprv .st{color:#C59B8E;font-size:20px;letter-spacing:2px;margin-top:10px}',
+    '.kprv .nt{font-size:14px;color:#727977;margin-top:8px}',
+    '.kprv .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}',
+    '.kprv .ph a{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#F2EEE6;cursor:pointer}',
+    '.kprv .ph img{width:100%;height:100%;object-fit:cover;display:block}',
+    '.kprv .it{padding:24px 0;border-top:1px solid #E8E4DA}',
+    '.kprv .it:last-of-type{border-bottom:1px solid #E8E4DA}',
+    '.kprv .it .mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:#727977}',
+    '.kprv .it .mt .s{color:#C59B8E;letter-spacing:1px;font-size:14px}',
+    '.kprv .it .mt b{color:#292E2E;font-weight:600}',
+    '.kprv .it .op{font-size:12px;color:#9a9f9d;margin-top:6px}',
+    '.kprv .it p{font-size:15px;color:#292E2E;margin-top:10px;line-height:1.7;word-break:keep-all;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
+    '.kprv .it.open p{-webkit-line-clamp:unset;display:block}',
+    '.kprv .it .th{display:flex;gap:6px;margin-top:12px}',
+    '.kprv .it .th img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;background:#F2EEE6}',
+    '.kprv .more{display:block;margin:24px auto 0;height:50px;padding:0 36px;border-radius:999px;border:1.5px solid #263D40;background:transparent;color:#263D40;font-size:15px;font-weight:700;cursor:pointer}',
+    '.kprv .more[disabled]{opacity:.4;cursor:default}',
+    '.kprv-lb{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out}',
+    '.kprv-lb img{max-width:92vw;max-height:90vh;border-radius:8px}',
+    'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
     ' .kpg-tw{order:2}',
@@ -45,6 +97,12 @@
     ' .kpg-th{gap:8px}',
     ' .kpg-th a{border-radius:10px}',
     ' .xans-product-detail .headingArea h1.kpb-h1{font-size:26px !important}',
+    ' .kpb-price .product_price_css{font-size:22px !important}',
+    ' .kprv{padding:40px 16px 16px}',
+    ' .kprv .h2{font-size:24px}',
+    ' .kprv .g{grid-template-columns:1fr;gap:20px;margin-top:24px}',
+    ' .kprv .sc{font-size:48px}',
+    ' .kprv .ph{grid-template-columns:repeat(4,1fr)}',
     '}'
   ].join('\n');
 
@@ -121,13 +179,104 @@
     return true;
   }
 
+
+  // v30: 가격 = 판매가 크게 + 정가 취소선 (초안). 할인율·"(무료배송)" 문구는 숨김(태그에 무료배송 있음)
+  function buildPrice() {
+    var pp = document.querySelector('.xans-product-detail .productArea .prod_price');
+    if (!pp) return false;
+    if (!pp.classList.contains('kpb-price')) {
+      pp.classList.add('kpb-price');
+      var w = document.createTreeWalker(pp.querySelector('.product_price_css') || pp, NodeFilter.SHOW_TEXT);
+      var n; while ((n = w.nextNode())) { if (/\(무료배송\)/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\s*\(무료배송\)/, ''); }
+    }
+    return true;
+  }
+
+  // v30: 카카오 회원가입 배너 → 장바구니·구매하기 버튼 바로 아래
+  function moveKakao() {
+    var promo = document.querySelector('.xans-product-detail ul.promotionArea');
+    var btns = document.querySelector('.xans-product-detail .productAction .ec-base-button.gColumn');
+    if (!promo || !btns) return false;
+    if (btns.nextElementSibling !== promo) { promo.classList.add('kpb-kakao'); btns.parentNode.insertBefore(promo, btns.nextSibling); }
+    return true;
+  }
+
+  // v30: 리뷰 = 초안 "사용 후기" 레이아웃. 데이터는 알파리뷰 위젯 API(리뷰 내용 그대로), 쓰기·전체목록은 아래 알파 게시판 유지
+  var RV_API = 'https://review-widget.alphwidget.com/v2/api-widget';
+  var RV_CODE = '02a605b0';
+  var RV_SCORE = '4.9';
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function stars(n) { n = Math.round(n || 5); return '★★★★★'.slice(0, n) + '<span style="opacity:.3">' + '★★★★★'.slice(n) + '</span>'; }
+  function lightbox(src) {
+    var lb = el('div', 'kprv-lb', '<img src="' + esc(src) + '" alt="">');
+    lb.addEventListener('click', function () { lb.remove(); });
+    document.body.appendChild(lb);
+  }
+  function rvItem(r) {
+    var it = el('div', 'it');
+    var opt = r.product_option ? String(r.product_option).replace(/^[^=]*=/, '') : '';
+    var med = (r.ordered_media || []).filter(function (m) { return m.thumbnail_photo_platform_url; }).slice(0, 4);
+    it.innerHTML =
+      '<div class="mt"><span class="s">' + stars(r.ratings) + '</span><b>' + esc(r.user_info) + '</b><span>' + esc((r.created_at || '').slice(0, 10).replace(/-/g, '.')) + '</span></div>' +
+      (opt ? '<div class="op">옵션: ' + esc(opt) + '</div>' : '') +
+      '<p>' + esc(r.content) + '</p>' +
+      (med.length ? '<div class="th">' + med.map(function (m) { return '<img loading="lazy" src="' + esc(m.thumbnail_photo_platform_url) + '" data-big="' + esc(m.photo_platform_url || m.thumbnail_photo_platform_url) + '" alt="">'; }).join('') + '</div>' : '');
+    var p = it.querySelector('p');
+    p.style.cursor = 'pointer';
+    p.addEventListener('click', function () { it.classList.toggle('open'); });
+    [].forEach.call(it.querySelectorAll('.th img'), function (im) { im.addEventListener('click', function () { lightbox(im.getAttribute('data-big')); }); });
+    return it;
+  }
+  function buildReview() {
+    var host = document.getElementById('prdReview');
+    if (!host) return false;
+    if (host.querySelector('.kprv')) return true;
+    var sec = el('div', 'kprv',
+      '<div class="ey">Reviews</div><div class="h2">사용 후기</div>' +
+      '<div class="g"><div><div class="sc">' + RV_SCORE + '</div><div class="st">★★★★★</div><p class="nt">리뷰 <span class="cnt">-</span>개</p><div class="ph"></div></div>' +
+      '<div><div class="ls"></div><button type="button" class="more">후기 더 보기</button></div></div>');
+    host.insertBefore(sec, host.firstChild);
+    var ls = sec.querySelector('.ls'), more = sec.querySelector('.more'), ph = sec.querySelector('.ph');
+    var page = 0, busy = false, photos = 0;
+    function load() {
+      if (busy) return; busy = true; more.disabled = true;
+      page++;
+      fetch(RV_API + '?device=w&page=' + page + '&page_size=4&product_no=448&widget_code=' + RV_CODE)
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          list = Array.isArray(list) ? list : [];
+          list.forEach(function (r) {
+            ls.appendChild(rvItem(r));
+            (r.ordered_media || []).forEach(function (m) {
+              if (photos >= 4 || !m.thumbnail_photo_platform_url) return;
+              photos++;
+              var a = el('a', '', '<img loading="lazy" src="' + esc(m.thumbnail_photo_platform_url) + '" alt="">');
+              a.addEventListener('click', function () { lightbox(m.photo_platform_url || m.thumbnail_photo_platform_url); });
+              ph.appendChild(a);
+            });
+          });
+          busy = false;
+          more.disabled = list.length < 4;
+          if (list.length < 4) more.textContent = '마지막 후기예요';
+        })
+        .catch(function () { busy = false; more.disabled = false; page--; });
+    }
+    more.addEventListener('click', load);
+    fetch(RV_API + '/meta?device=w&page=1&page_size=4&product_no=448&widget_code=' + RV_CODE)
+      .then(function (r) { return r.json(); })
+      .then(function (d) { var n = d && (d.total_review_count || d.total_count); if (n) sec.querySelector('.cnt').textContent = n.toLocaleString('ko-KR'); })
+      .catch(function () {});
+    load();
+    return true;
+  }
+
   function run() {
     if (!document.getElementById('kpdp448-css')) {
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy();
-    return a && b;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview();
+    return a && b && c && d && e;
   }
 
   var tries = 0;
