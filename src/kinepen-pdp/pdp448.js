@@ -101,7 +101,7 @@
     '.kpdp .band.n9 .pvid video.kpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
     /* v32 (12/5 세흠): ①구매영역→상세 첫 카드 사이 여백 축소 ②BA 위 가로 합성컷 삭제 ③가로 카드 스크롤 표시 */
-    'html.kpdp-on #detailTab #prdReview{margin-top:0 !important}',
+    'html.kpdp-on #detailTab #prdReview{margin:0 !important}',
     'html.kpdp-on #prdDetail .kpdp{padding-top:0 !important}',
     'html.kpdp-on #prdDetail .kpdp>.band:first-child{margin-top:12px !important;padding-top:0 !important}',
     '@media (max-width:1024px){html.kpdp-on .xans-product-detail .infoArea{margin-bottom:8px !important}}',
