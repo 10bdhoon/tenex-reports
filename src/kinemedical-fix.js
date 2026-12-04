@@ -2,7 +2,7 @@
 //   ?kpdp=1 로 들어온 세션만 적용(미리보기). 전체 공개는 KPDP_PUBLIC = true. 끄기 = ?kpdp=0
 (function () {
   try {
-    var KPDP_PUBLIC = false;
+    var KPDP_PUBLIC = true;
     var u = location.pathname + location.search;
     if (!/\/448(\/|$)|product_no=448(&|$)/.test(u)) return;
     var q = new URLSearchParams(location.search).get('kpdp');
@@ -11,7 +11,7 @@
     if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
     if (q === '0') return;
     var s = document.createElement('script');
-    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261205i';
+    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261205j';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
