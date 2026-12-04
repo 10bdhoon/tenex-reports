@@ -100,6 +100,14 @@
     /* v31: 영상 구좌 (에디터가 video 태그를 지워 이미지로 남은 자리) */
     '.kpdp .band.n9 .pvid video.kpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
+    /* v32 (12/5 세흠): ①구매영역→상세 첫 카드 사이 여백 축소 ②BA 위 가로 합성컷 삭제 ③가로 카드 스크롤 표시 */
+    'html.kpdp-on #detailTab #prdReview{margin-top:0 !important}',
+    'html.kpdp-on #prdDetail .kpdp{padding-top:0 !important}',
+    'html.kpdp-on #prdDetail .kpdp>.band:first-child{margin-top:12px !important;padding-top:0 !important}',
+    '@media (max-width:1024px){html.kpdp-on .xans-product-detail .infoArea{margin-bottom:8px !important}}',
+    'html.kpdp-on .kpdp .bafull img.pc{display:none !important}',
+    '.kpdp .kpsb{position:relative;height:3px;margin:14px 0 0;border-radius:3px;background:#E3DED2;overflow:hidden}',
+    '.kpdp .kpsb i{position:absolute;top:0;left:0;height:100%;border-radius:3px;background:#263D40;transition:transform .08s linear}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
     ' .kpg-tw{order:2}',
@@ -330,13 +338,36 @@
     return true;
   }
 
+  // v32: 가로로 넘기는 카드(관리 포인트 등) 아래 스크롤 표시 — iOS는 스크롤바 스타일을 무시해서 직접 그린다
+  function addScrollBars() {
+    var list = document.querySelectorAll('.kpdp .feat3');
+    if (!list.length) return !!document.querySelector('.kpdp');
+    [].forEach.call(list, function (sc) {
+      if (sc.nextElementSibling && sc.nextElementSibling.classList.contains('kpsb')) return;
+      var bar = el('div', 'kpsb', '<i></i>'), th = bar.firstChild;
+      sc.parentNode.insertBefore(bar, sc.nextSibling);
+      function upd() {
+        var sw = sc.scrollWidth, cw = sc.clientWidth;
+        if (sw <= cw + 4) { bar.style.display = 'none'; return; }
+        bar.style.display = '';
+        var w = Math.max(cw / sw, 0.15), max = sw - cw;
+        th.style.width = (w * 100) + '%';
+        th.style.transform = 'translateX(' + ((max ? sc.scrollLeft / max : 0) * (1 / w - 1) * 100) + '%)';
+      }
+      sc.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      upd(); setTimeout(upd, 600); setTimeout(upd, 2000);
+    });
+    return true;
+  }
+
   function run() {
     if (!document.getElementById('kpdp448-css')) {
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC();
-    return a && b && c && d && e && f && g;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars();
+    return a && b && c && d && e && f && g && h;
   }
 
   var tries = 0;
