@@ -96,7 +96,7 @@
     'html.kpdp-on #detailTab{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
     'html.kpdp-on #prdDetail{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
     /* v31: PC 우측 구매영역 따라오지 않게 고정 */
-    '@media (min-width:1025px){html.kpdp-on .detail-wrap .detail-right{position:relative !important;top:auto !important;height:auto !important;max-height:none !important;overflow:visible !important;align-self:flex-start}html.kpdp-on .detail-wrap{align-items:flex-start}html.kpdp-on #detailTab.kp-full{width:100% !important;margin:56px 0 0 !important}}',
+    '@media (min-width:1025px){html.kpdp-on .detail-wrap .detail-right{position:relative !important;top:auto !important;height:auto !important;max-height:none !important;overflow:visible !important;align-self:flex-start}html.kpdp-on .detail-wrap{align-items:flex-start}html.kpdp-on #detailTab.kp-full{width:100% !important;margin:0 !important;padding:0 !important}}',
     /* v31: 영상 구좌 (에디터가 video 태그를 지워 이미지로 남은 자리) */
     '.kpdp .band.n9 .pvid video.kpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
