@@ -96,7 +96,7 @@
     'html.kpdp-on #detailTab{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
     'html.kpdp-on #prdDetail{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
     /* v31: PC 우측 구매영역 따라오지 않게 고정 */
-    '@media (min-width:1025px){html.kpdp-on .detail-wrap .detail-right{position:relative !important;top:auto !important;height:auto !important;max-height:none !important;overflow:visible !important}}',
+    '@media (min-width:1025px){html.kpdp-on .detail-wrap .detail-right{position:relative !important;top:auto !important;height:auto !important;max-height:none !important;overflow:visible !important;align-self:flex-start}html.kpdp-on .detail-wrap{align-items:flex-start}html.kpdp-on #detailTab.kp-full{width:100% !important;margin:56px 0 0 !important}}',
     /* v31: 영상 구좌 (에디터가 video 태그를 지워 이미지로 남은 자리) */
     '.kpdp .band.n9 .pvid video.kpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
@@ -291,6 +291,17 @@
     return true;
   }
 
+  // v31: PC = 초안처럼 [갤러리 | 구매영역] 아래에 상세·후기를 전체폭으로. 스킨은 상세를 왼쪽 칸(780px)에 두고
+  // 오른쪽 구매영역을 sticky로 따라오게 함 → 상세 탭 블록을 2단 밖으로 빼서 구매영역이 자연스럽게 위에 고정되게
+  function layoutPC() {
+    if (window.innerWidth < 1025) return true;
+    var dt = document.getElementById('detailTab'), dw = document.querySelector('.detail-wrap');
+    if (!dt || !dw) return false;
+    if (dt.parentNode !== dw.parentNode) dw.parentNode.insertBefore(dt, dw.nextSibling);
+    dt.classList.add('kp-full');
+    return true;
+  }
+
   // v31: 영상 구좌 — 카페24 에디터가 <video>를 지워 포스터 이미지만 남음 → 스크립트로 영상 복원
   function fixVideo() {
     var box = document.querySelector('.kpdp .band.n9 .pvid');
@@ -312,8 +323,8 @@
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo();
-    return a && b && c && d && e && f;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC();
+    return a && b && c && d && e && f && g;
   }
 
   var tries = 0;
