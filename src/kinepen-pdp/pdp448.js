@@ -61,9 +61,11 @@
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-orig,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .kp-rate,html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .unit-price{display:none !important}',
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no="448"]>li .opt-total-price{font-size:15px !important;font-weight:700 !important;color:#292E2E !important}',
     'html.kpdp-on #optionG .productSet,html.kpdp-on #optionG .productSet .title,html.kpdp-on #optionG .productSet ul.product,html.kpdp-on #optionG #totalPrice,html.kpdp-on #optionG .wp-opt-box3{background:transparent !important}',
-    'html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
-    'html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn>#actionCart,html.kpdp-on .xans-product-detail .productAction .ec-base-button.gColumn>.action-buy{height:58px !important;width:100% !important;margin:0 !important;font-size:16px !important;font-weight:700 !important;display:flex !important;align-items:center;justify-content:center}',
+    /* 모바일은 스크롤 시 #optionG.active = 하단 고정 시트(장바구니|리뷰 + 구매) → 스킨 배치 그대로 두고 배너만 숨김 */
+    'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
+    'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn>#actionCart,html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn>.action-buy{height:58px !important;width:100% !important;margin:0 !important;font-size:16px !important;font-weight:700 !important;display:flex !important;align-items:center;justify-content:center}',
     'html.kpdp-on .xans-product-detail .productAction .action-buy *{color:#F5F1E8 !important;font-size:16px !important;font-weight:700 !important}',
+    '@media (max-width:1024px){html.kpdp-on #optionG.active .kpb-kakao{display:none !important}}',
     '.kpb-kakao{list-style:none;margin:12px 0 4px !important;padding:0 !important}',
     '.kpb-kakao img{display:block;width:100%;height:auto;border-radius:10px}',
     /* v30: 리뷰 (초안 사용 후기) */
