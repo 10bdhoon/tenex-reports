@@ -40,6 +40,8 @@
     'html.kpdp-on .xans-product-detail .action-buy{background:#263D40 !important;border-color:#263D40 !important;color:#F5F1E8 !important;border-radius:999px !important}',
     /* v30: 배경·가격·옵션·버튼·카카오 배너 (초안 S20 기준) */
     'html.kpdp-on body,html.kpdp-on #wrap,html.kpdp-on #header,html.kpdp-on #header>.inner,html.kpdp-on .xans-product-detail .infoArea,html.kpdp-on .ec-base-tab .menu-inner{background:#FAF7F1 !important}',
+    'html.kpdp-on .xans-product-detail .headingArea{border-bottom:0 !important}',
+    'html.kpdp-on #detailTab .ec-base-tab,html.kpdp-on #detailTab .ec-base-tab .menu,html.kpdp-on #detailTab .ec-base-tab li,html.kpdp-on #detailTab .ec-base-tab li a,html.kpdp-on #detailTab .ec-base-tab.fixed{background:#FAF7F1 !important}',
     '.kpb-price{display:flex !important;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:22px 0 6px !important;padding:0 !important;border:0 !important}',
     'html.kpdp-on .xans-product-detail .productArea{border:0 !important;padding-bottom:0 !important;margin-bottom:0 !important}',
     '.kpb-price .discount_rate{display:none !important}',
