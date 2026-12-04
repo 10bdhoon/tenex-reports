@@ -68,31 +68,37 @@
     '@media (max-width:1024px){html.kpdp-on #optionG.active .kpb-kakao{display:none !important}}',
     '.kpb-kakao{list-style:none;margin:12px 0 4px !important;padding:0 !important}',
     '.kpb-kakao img{display:block;width:100%;height:auto;border-radius:10px}',
-    /* v30: 리뷰 (초안 사용 후기) */
-    '.kprv{padding:56px 0 24px;font-family:inherit}',
-    '.kprv .ey{font-size:12px;font-weight:800;letter-spacing:.18em;color:#9CB2A9;text-transform:uppercase}',
-    '.kprv .h2{font-size:32px;font-weight:700;color:#263D40;letter-spacing:-.02em;margin-top:10px}',
-    '.kprv .g{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;margin-top:36px;align-items:start}',
-    '.kprv .sc{font-size:64px;font-weight:700;color:#263D40;line-height:1}',
-    '.kprv .st{color:#C59B8E;font-size:20px;letter-spacing:2px;margin-top:10px}',
-    '.kprv .nt{font-size:14px;color:#727977;margin-top:8px}',
-    '.kprv .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}',
-    '.kprv .ph a{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#F2EEE6;cursor:pointer}',
+    /* v31: 리뷰 = 초안 v29 "사용 후기" 그대로 (아이보리 띠, 점수 좌 / 후기 우, 굵은 첫 문장 + 회색 본문) */
+    '.kprv{background:#F5F1E8;padding:96px 0;margin:0;font-family:Pretendard,-apple-system,sans-serif;color:#292E2E;letter-spacing:-.01em;word-break:keep-all}',
+    '.kprv .w{width:calc(100% - 80px);max-width:1200px;margin:0 auto}',
+    '.kprv .ey{font-size:12px;font-weight:700;letter-spacing:.18em;color:#9CB2A9;text-transform:uppercase}',
+    '.kprv .h2{font-size:34px;font-weight:700;color:#292E2E;letter-spacing:-.02em;line-height:1.35;margin-top:14px}',
+    '.kprv .g{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}',
+    '.kprv .sc{font-size:64px;font-weight:700;color:#263D40;line-height:1.2}',
+    '.kprv .st{color:#C59B8E;font-size:20px;letter-spacing:2px}',
+    '.kprv .nt{font-size:13px;color:#727977;margin-top:18px;line-height:1.7}',
+    '.kprv .ph{margin-top:24px;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#E9E5DC;cursor:pointer}',
     '.kprv .ph img{width:100%;height:100%;object-fit:cover;display:block}',
     '.kprv .it{padding:24px 0;border-top:1px solid #E8E4DA}',
-    '.kprv .it:last-of-type{border-bottom:1px solid #E8E4DA}',
-    '.kprv .it .mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:#727977}',
-    '.kprv .it .mt .s{color:#C59B8E;letter-spacing:1px;font-size:14px}',
-    '.kprv .it .mt b{color:#292E2E;font-weight:600}',
-    '.kprv .it .op{font-size:12px;color:#9a9f9d;margin-top:6px}',
-    '.kprv .it p{font-size:15px;color:#292E2E;margin-top:10px;line-height:1.7;word-break:keep-all;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
+    '.kprv .it b.t{display:block;font-size:15px;font-weight:700;color:#292E2E;line-height:1.6}',
+    '.kprv .it p{font-size:15px;color:#727977;margin-top:8px;line-height:1.6;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}',
     '.kprv .it.open p{-webkit-line-clamp:unset;display:block}',
+    '.kprv .it .mt{font-size:12px;color:#9a9f9d;margin-top:10px}',
+    '.kprv .it .mt .s{color:#C59B8E;letter-spacing:1px;margin-right:6px}',
     '.kprv .it .th{display:flex;gap:6px;margin-top:12px}',
-    '.kprv .it .th img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;background:#F2EEE6}',
-    '.kprv .more{display:block;margin:24px auto 0;height:50px;padding:0 36px;border-radius:999px;border:1.5px solid #263D40;background:transparent;color:#263D40;font-size:15px;font-weight:700;cursor:pointer}',
+    '.kprv .it .th img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;background:#E9E5DC}',
+    '.kprv .more{display:inline-block;margin-top:24px;padding:0 0 3px;border:0;border-bottom:1px solid #263D40;background:transparent;color:#263D40;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}',
     '.kprv .more[disabled]{opacity:.4;cursor:default}',
     '.kprv-lb{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out}',
     '.kprv-lb img{max-width:92vw;max-height:90vh;border-radius:8px}',
+    /* v31: 탭 줄(리뷰/제품상세/상품구매안내) 숨김 + 여백 축소, */
+    'html.kpdp-on #detailTab .ec-base-tab,html.kpdp-on #outerTab .ec-base-tab,html.kpdp-on .xans-product-additional .ec-base-tab{display:none !important}',
+    'html.kpdp-on #detailTab{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
+    'html.kpdp-on #prdDetail{margin-top:0 !important;padding-top:0 !important;border:0 !important}',
+    /* v31: PC 우측 구매영역 따라오지 않게 고정 */
+    '@media (min-width:1025px){html.kpdp-on .detail-wrap .detail-right{position:relative !important;top:auto !important;height:auto !important;max-height:none !important;overflow:visible !important}}',
+    /* v31: 영상 구좌 (에디터가 video 태그를 지워 이미지로 남은 자리) */
+    '.kpdp .band.n9 .pvid video.kpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     'html.kpdp-on #prdReview #alph_new_board{display:none !important}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
@@ -102,11 +108,12 @@
     ' .kpg-th a{border-radius:10px}',
     ' .xans-product-detail .headingArea h1.kpb-h1{font-size:26px !important}',
     ' .kpb-price .product_price_css{font-size:22px !important}',
-    ' .kprv{padding:40px 16px 16px}',
+    ' .kprv{padding:56px 0}',
+    ' .kprv .w{width:calc(100% - 32px)}',
     ' .kprv .h2{font-size:24px}',
-    ' .kprv .g{grid-template-columns:1fr;gap:20px;margin-top:24px}',
+    ' .kprv .g{grid-template-columns:1fr;gap:24px;margin-top:28px}',
     ' .kprv .sc{font-size:48px}',
-    ' .kprv .ph{grid-template-columns:repeat(4,1fr)}',
+    ' .kprv .ph{max-width:240px}',
     '}'
   ].join('\n');
 
@@ -216,61 +223,85 @@
     lb.addEventListener('click', function () { lb.remove(); });
     document.body.appendChild(lb);
   }
+  function splitTitle(t) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    var m = t.match(/^(.{6,40}?[.!?~。]|.{6,40}?(요|다|음|함)(?=\s))\s*/);
+    if (m && m[0].length < t.length) return [m[1].replace(/[.~]+$/, ''), t.slice(m[0].length)];
+    if (t.length <= 40) return [t, ''];
+    return [t.slice(0, 28).replace(/\s\S*$/, '') + '…', t];
+  }
   function rvItem(r) {
     var it = el('div', 'it');
-    var opt = r.product_option ? String(r.product_option).replace(/^[^=]*=/, '') : '';
+    var tt = splitTitle(r.content);
     var med = (r.ordered_media || []).filter(function (m) { return m.thumbnail_photo_platform_url; }).slice(0, 4);
     it.innerHTML =
-      '<div class="mt"><span class="s">' + stars(r.ratings) + '</span><b>' + esc(r.user_info) + '</b><span>' + esc((r.created_at || '').slice(0, 10).replace(/-/g, '.')) + '</span></div>' +
-      (opt ? '<div class="op">옵션: ' + esc(opt) + '</div>' : '') +
-      '<p>' + esc(r.content) + '</p>' +
-      (med.length ? '<div class="th">' + med.map(function (m) { return '<img loading="lazy" src="' + esc(m.thumbnail_photo_platform_url) + '" data-big="' + esc(m.photo_platform_url || m.thumbnail_photo_platform_url) + '" alt="">'; }).join('') + '</div>' : '');
+      '<b class="t">' + esc(tt[0]) + '</b>' +
+      (tt[1] ? '<p>' + esc(tt[1]) + '</p>' : '') +
+      (med.length ? '<div class="th">' + med.map(function (m) { return '<img loading="lazy" src="' + esc(m.thumbnail_photo_platform_url) + '" data-big="' + esc(m.photo_platform_url || m.thumbnail_photo_platform_url) + '" alt="">'; }).join('') + '</div>' : '') +
+      '<div class="mt"><span class="s">' + stars(r.ratings) + '</span>' + esc(r.user_info) + ' · ' + esc((r.created_at || '').slice(0, 10).replace(/-/g, '.')) + '</div>';
     var p = it.querySelector('p');
-    p.style.cursor = 'pointer';
-    p.addEventListener('click', function () { it.classList.toggle('open'); });
+    if (p) p.addEventListener('click', function () { it.classList.toggle('open'); });
     [].forEach.call(it.querySelectorAll('.th img'), function (im) { im.addEventListener('click', function () { lightbox(im.getAttribute('data-big')); }); });
     return it;
   }
+  // v31: 초안처럼 상세 바로 아래(구매안내 위)에 아이보리 띠로. 쓰기·전체목록은 아래 리뷰 게시판 유지
   function buildReview() {
-    var host = document.getElementById('prdReview');
-    if (!host) return false;
-    if (host.querySelector('.kprv')) return true;
+    var det = document.getElementById('prdDetail');
+    if (!det) return false;
+    if (document.querySelector('.kprv')) return true;
     var sec = el('div', 'kprv',
-      '<div class="ey">Reviews</div><div class="h2">사용 후기</div>' +
-      '<div class="g"><div><div class="sc">' + RV_SCORE + '</div><div class="st">★★★★★</div><p class="nt">리뷰 <span class="cnt">-</span>개</p><div class="ph"></div></div>' +
-      '<div><div class="ls"></div><button type="button" class="more">후기 더 보기</button></div></div>');
-    host.insertBefore(sec, host.firstChild);
+      '<div class="w"><div class="ey">Reviews</div><div class="h2">사용 후기</div>' +
+      '<div class="g"><div><div class="sc">' + RV_SCORE + '</div><div class="st">★★★★★</div><p class="nt">리뷰 <span class="cnt">-</span>개</p><div class="ph" style="display:none"></div></div>' +
+      '<div><div class="ls"></div><button type="button" class="more">후기 더 보기</button></div></div></div>');
+    det.parentNode.insertBefore(sec, det.nextSibling);
     var ls = sec.querySelector('.ls'), more = sec.querySelector('.more'), ph = sec.querySelector('.ph');
-    var page = 0, busy = false, photos = 0;
+    var page = 0, busy = false;
     function load() {
       if (busy) return; busy = true; more.disabled = true;
       page++;
-      fetch(RV_API + '?device=w&page=' + page + '&page_size=4&product_no=448&widget_code=' + RV_CODE)
+      fetch(RV_API + '?device=w&page=' + page + '&page_size=3&product_no=448&widget_code=' + RV_CODE)
         .then(function (r) { return r.json(); })
         .then(function (list) {
           list = Array.isArray(list) ? list : [];
           list.forEach(function (r) {
             ls.appendChild(rvItem(r));
-            (r.ordered_media || []).forEach(function (m) {
-              if (photos >= 4 || !m.thumbnail_photo_platform_url) return;
-              photos++;
-              var a = el('a', '', '<img loading="lazy" src="' + esc(m.thumbnail_photo_platform_url) + '" alt="">');
-              a.addEventListener('click', function () { lightbox(m.photo_platform_url || m.thumbnail_photo_platform_url); });
-              ph.appendChild(a);
-            });
+            if (ph.style.display === 'none') {
+              var m = (r.ordered_media || []).filter(function (x) { return x.thumbnail_photo_platform_url; })[0];
+              if (m) {
+                ph.innerHTML = '<img src="' + esc(m.photo_platform_url || m.thumbnail_photo_platform_url) + '" alt="고객 포토리뷰">';
+                ph.style.display = 'block';
+                ph.addEventListener('click', function () { lightbox(m.photo_platform_url || m.thumbnail_photo_platform_url); });
+              }
+            }
           });
           busy = false;
-          more.disabled = list.length < 4;
-          if (list.length < 4) more.textContent = '마지막 후기예요';
+          more.disabled = list.length < 3;
+          if (list.length < 3) more.textContent = '마지막 후기예요';
         })
         .catch(function () { busy = false; more.disabled = false; page--; });
     }
     more.addEventListener('click', load);
-    fetch(RV_API + '/meta?device=w&page=1&page_size=4&product_no=448&widget_code=' + RV_CODE)
+    fetch(RV_API + '/meta?device=w&page=1&page_size=3&product_no=448&widget_code=' + RV_CODE)
       .then(function (r) { return r.json(); })
       .then(function (d) { var n = d && (d.total_review_count || d.total_count); if (n) sec.querySelector('.cnt').textContent = n.toLocaleString('ko-KR'); })
       .catch(function () {});
     load();
+    return true;
+  }
+
+  // v31: 영상 구좌 — 카페24 에디터가 <video>를 지워 포스터 이미지만 남음 → 스크립트로 영상 복원
+  function fixVideo() {
+    var box = document.querySelector('.kpdp .band.n9 .pvid');
+    if (!box) return !!document.querySelector('.kpdp') ;
+    if (box.querySelector('video')) return true;
+    var v = document.createElement('video');
+    v.className = 'kpv';
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('autoplay', ''); v.setAttribute('loop', '');
+    v.poster = BASE + 'banner_poster.jpg';
+    v.src = BASE + 'banner.mp4';
+    box.appendChild(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
     return true;
   }
 
@@ -279,8 +310,8 @@
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview();
-    return a && b && c && d && e;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo();
+    return a && b && c && d && e && f;
   }
 
   var tries = 0;
