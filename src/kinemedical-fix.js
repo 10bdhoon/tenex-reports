@@ -1,3 +1,21 @@
+// ── 키네펜 448 상단 v29 디자인 로더 (2026-12-05) ─────────────────────
+//   ?kpdp=1 로 들어온 세션만 적용(미리보기). 전체 공개는 KPDP_PUBLIC = true. 끄기 = ?kpdp=0
+(function () {
+  try {
+    var KPDP_PUBLIC = false;
+    var u = location.pathname + location.search;
+    if (!/\/448(\/|$)|product_no=448(&|$)/.test(u)) return;
+    var q = new URLSearchParams(location.search).get('kpdp');
+    if (q === '1') sessionStorage.setItem('kpdp', '1');
+    if (q === '0') sessionStorage.removeItem('kpdp');
+    if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
+    if (q === '0') return;
+    var s = document.createElement('script');
+    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261205a';
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
 (function(){
   // ── 상세 상단 리뷰 요약 (2026-09-23) ─────────────────────────────
   //   · 평점: 숫자 4.9 하드코딩 (별은 테마 기본 5개 풀). 실측 표본평균 4.93
