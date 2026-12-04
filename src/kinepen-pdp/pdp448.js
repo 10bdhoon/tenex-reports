@@ -80,7 +80,7 @@
     '.kprv .ph{margin-top:24px;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#E9E5DC;cursor:pointer}',
     '.kprv .ph img{width:100%;height:100%;object-fit:cover;display:block}',
     '.kprv .it{padding:24px 0;border-top:1px solid #E8E4DA}',
-    '.kprv .it b.t{display:block;font-size:15px;font-weight:700;color:#292E2E;line-height:1.6}',
+    '.kprv .it b.t{display:block;font-size:15px;font-weight:700;color:#292E2E;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
     '.kprv .it p{font-size:15px;color:#727977;margin-top:8px;line-height:1.6;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}',
     '.kprv .it.open p{-webkit-line-clamp:unset;display:block}',
     '.kprv .it .mt{font-size:12px;color:#9a9f9d;margin-top:10px}',
@@ -227,8 +227,7 @@
     t = String(t || '').replace(/\s+/g, ' ').trim();
     var m = t.match(/^(.{6,40}?[.!?~。]|.{6,40}?(요|다|음|함)(?=\s))\s*/);
     if (m && m[0].length < t.length) return [m[1].replace(/[.~]+$/, ''), t.slice(m[0].length)];
-    if (t.length <= 40) return [t, ''];
-    return [t.slice(0, 28).replace(/\s\S*$/, '') + '…', t];
+    return [t, ''];
   }
   function rvItem(r) {
     var it = el('div', 'it');
@@ -253,7 +252,8 @@
       '<div class="w"><div class="ey">Reviews</div><div class="h2">사용 후기</div>' +
       '<div class="g"><div><div class="sc">' + RV_SCORE + '</div><div class="st">★★★★★</div><p class="nt">리뷰 <span class="cnt">-</span>개</p><div class="ph" style="display:none"></div></div>' +
       '<div><div class="ls"></div><button type="button" class="more">후기 더 보기</button></div></div></div>');
-    det.parentNode.insertBefore(sec, det.nextSibling);
+    var below = document.getElementById('kmReviewBelow');
+    if (below) below.parentNode.insertBefore(sec, below); else det.parentNode.insertBefore(sec, det.nextSibling);
     var ls = sec.querySelector('.ls'), more = sec.querySelector('.more'), ph = sec.querySelector('.ph');
     var page = 0, busy = false;
     function load() {
@@ -275,8 +275,10 @@
             }
           });
           busy = false;
-          more.disabled = list.length < 3;
-          if (list.length < 3) more.textContent = '마지막 후기예요';
+          // 알파 API 1페이지는 1건만 내려옴(2페이지부터 정상) → 0건일 때만 끝, 첫 화면은 3건 채울 때까지 이어 받음
+          if (!list.length) { more.disabled = true; more.textContent = '마지막 후기예요'; return; }
+          more.disabled = false;
+          if (ls.children.length < 3) load();
         })
         .catch(function () { busy = false; more.disabled = false; page--; });
     }
