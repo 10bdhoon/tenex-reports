@@ -105,7 +105,7 @@
     'html.kpdp-on #prdDetail .kpdp{padding-top:0 !important}',
     'html.kpdp-on #prdDetail .kpdp>.band:first-child{margin-top:12px !important;padding-top:0 !important}',
     '@media (max-width:1024px){html.kpdp-on .xans-product-detail .infoArea{margin-bottom:8px !important}}',
-    'html.kpdp-on .kpdp .bafull img.pc{display:none !important}',
+    'html.kpdp-on .kpdp .bafull>img{display:none !important}',  // 모바일 상세는 에디터가 class="pc"를 지워서 위치로 잡음
     '.kpdp .kpsb{position:relative;height:3px;margin:14px 0 0;border-radius:3px;background:#E3DED2;overflow:hidden}',
     '.kpdp .kpsb i{position:absolute;top:0;left:0;height:100%;border-radius:3px;background:#263D40;transition:transform .08s linear}',
     '@media (max-width:1024px){',
