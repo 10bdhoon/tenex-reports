@@ -8,9 +8,11 @@
   var BASE = 'https://tenex-reports.vercel.app/kinepen-pdp/';
   var MEDIA = [
     { v: 'g_t1.mp4', p: 'g_t1_poster.jpg' },
-    { i: 'g_t2.jpg' },
     { v: 'g_t4.mp4', p: 'g_t4_poster.jpg' },
     { v: 'g_t5.mp4', p: 'g_t5_poster.jpg' },
+    { i: 'g_p_neck.jpg', p: 'g_p_neck_t.jpg' },   // v33: 흰 배경 제품컷(g_t2) 빼고 부위별 사용 사진
+    { i: 'g_p_arm.jpg', p: 'g_p_arm_t.jpg' },
+    { i: 'g_p_calf.jpg', p: 'g_p_calf_t.jpg' },
     { v: 'g_t6.mp4', p: 'g_t6_poster.jpg' }
   ];
   var TAGS = ['무료배송', '정품등록 시 1년 무상 A/S', '특허 무전류 손잡이'];  // KC 인증·특허 KINE-PULSE = 근거번호 미확인으로 공개 전 제외(12/5)
@@ -106,6 +108,22 @@
     'html.kpdp-on #prdDetail .kpdp>.band:first-child{margin-top:12px !important;padding-top:0 !important}',
     '@media (max-width:1024px){html.kpdp-on .xans-product-detail .infoArea{margin-bottom:8px !important}}',
     'html.kpdp-on .kpdp .bafull>img{display:none !important}',  // 모바일 상세는 에디터가 class="pc"를 지워서 위치로 잡음
+    /* v33 (12/5 세흠 8건) */
+    'html.kpdp-on .infoArea .pt-review-container{display:none !important}',
+    'html.kpdp-on .xans-product-detail .kpb-price{display:none !important}',
+    'html.kpdp-on .xans-product-detail .kpb-kakao{display:none !important}',
+    'html.kpdp-on .kpdp .band.n11{display:none !important}',
+    'html.kpdp-on .kpdp .use4 strong em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:#263D40;color:#F5F1E8;font-size:11px;font-weight:700;vertical-align:2px}',
+    'html.kpdp-on .kpdp .steps li strong{display:block;font-size:17px;color:#263D40;margin-bottom:6px;line-height:1.4}',
+    'html.kpdp-on .kpdp .steps li span{display:block;line-height:1.6}',
+    'html.kpdp-on .kpdp .spim{background:#EEEADF !important;aspect-ratio:1/1 !important}',
+    'html.kpdp-on .kpdp .spim img{width:100% !important;height:100% !important;max-height:none !important;object-fit:contain !important;mix-blend-mode:normal !important;margin:0 !important;display:block}',
+    '.kpdp .kpwv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4% 6%}',
+    '.kpdp .kpwv .r{display:flex;align-items:center;gap:5%;padding:3.4% 0;border-bottom:1px solid #E3DED2}',
+    '.kpdp .kpwv .r:last-child{border-bottom:0}',
+    '.kpdp .kpwv b{flex:0 0 16%;font-size:clamp(12px,1.25vw,17px);font-weight:600;color:#292E2E;white-space:nowrap}',
+    '.kpdp .kpwv svg{flex:1;min-width:0;height:auto;display:block}',
+    '.kpdp .kpwv path{fill:none;stroke:#263D40;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}',
     '.kpdp .kpsb{position:relative;height:3px;margin:14px 0 0;border-radius:3px;background:#E3DED2;overflow:hidden}',
     '.kpdp .kpsb i{position:absolute;top:0;left:0;height:100%;border-radius:3px;background:#263D40;transition:transform .08s linear}',
     '@media (max-width:1024px){',
@@ -361,13 +379,62 @@
     return true;
   }
 
+  // v33: 상세 문구·이미지 손질 (모바일 상세는 에디터가 class를 지우므로 구조로 찾는다)
+  var IMG2 = { mg: 'c15_v2.jpg', spec: 'spec_pen_v2.jpg' };
+  function wavePath(type, W) {
+    var pts = [], x, y, P = { 1: 40, 2: 110, 3: 64, 4: 9 }[type];
+    for (x = 0; x <= W + P; x += (type === 2 ? 2 : 1)) {
+      var t = x % P;
+      if (type === 1) y = t < 14 ? 36 : t < 18 ? 36 - (t - 14) * 8 : t < 22 ? 4 + (t - 18) * 8 : 36;
+      else if (type === 2) y = 20 - 14 * Math.sin(2 * Math.PI * x / P);
+      else if (type === 3) y = (t >= 10 && t < 22) ? (function (u) { var k = u % 6; return k < 3 ? 36 - k * 10 : 6 + (k - 3) * 10; })(t - 10) : 36;
+      else y = t < P / 2 ? 34 - t * (24 / (P / 2)) : 10 + (t - P / 2) * (24 / (P / 2));
+      pts.push(x + ',' + y.toFixed(1));
+    }
+    return { d: 'M' + pts.join('L'), P: P };
+  }
+  function buildWaves() {
+    var a = document.querySelector('.kpdp .asset.wv16');
+    if (!a) return !!document.querySelector('.kpdp');
+    if (a.querySelector('.kpwv')) return true;
+    var durs = { 1: 1.1, 2: 2.4, 3: 1.6, 4: 0.5 }, html = '';
+    [1, 2, 3, 4].forEach(function (n) {
+      var w = wavePath(n, 300);
+      html += '<div class="r"><b>모드 ' + n + '</b><svg viewBox="0 0 300 40" preserveAspectRatio="none"><g><path d="' + w.d + '"/>' +
+        '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + w.P + ' 0" dur="' + durs[n] + 's" repeatCount="indefinite"/></g></svg></div>';
+    });
+    [].forEach.call(a.querySelectorAll('img'), function (im) { im.style.display = 'none'; });
+    a.appendChild(el('div', 'kpwv', html));
+    return true;
+  }
+  function fixCopy() {
+    var kp = document.querySelector('.kpdp');
+    if (!kp) return false;
+    var li = kp.querySelectorAll('.band.n10 .bnf ul li');
+    if (li.length === 3 && !li[0].getAttribute('data-kp')) {
+      var T = [['뭉친 지점에만 정확히', '짚은 곳에 자극을 모아요.'],
+               ['근육 깊은 곳까지', '마사지건이 닿기 어려운 곳까지 전달돼요.'],
+               ['운동 후 뭉친 근육 수축·이완', '근육을 직접 움직여 풀어줘요.']];
+      [].forEach.call(li, function (x, i) { x.setAttribute('data-kp', '1'); x.innerHTML = '<strong>' + T[i][0] + '</strong> ' + T[i][1]; });
+    }
+    var mg = kp.querySelector('.asset.hasimg img');
+    if (mg && mg.src.indexOf(IMG2.mg) < 0) mg.src = BASE + IMG2.mg;
+    var sp = kp.querySelector('.spim img');
+    if (sp && sp.src.indexOf(IMG2.spec) < 0) sp.src = BASE + IMG2.spec;
+    [].forEach.call(kp.querySelectorAll('.spec2 .r'), function (r) {
+      var k = r.querySelector('span'), v = r.querySelector('strong');
+      if (k && v && /구성품/.test(k.textContent) && !/파우치/.test(v.textContent)) v.textContent = '본체 · 충전 케이블 · 부스터젤 · 파우치 · 설명서';
+    });
+    return true;
+  }
+
   function run() {
     if (!document.getElementById('kpdp448-css')) {
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars();
-    return a && b && c && d && e && f && g && h;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars(), i = buildWaves(), j = fixCopy();
+    return a && b && c && d && e && f && g && h && i && j;
   }
 
   var tries = 0;
