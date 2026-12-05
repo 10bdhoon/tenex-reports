@@ -11,7 +11,7 @@
     if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
     if (q === '0') return;
     var s = document.createElement('script');
-    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261205o';
+    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261205p';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}

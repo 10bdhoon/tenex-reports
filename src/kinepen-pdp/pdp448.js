@@ -111,7 +111,8 @@
     'html.kpdp-on .xans-product-detail .kpb-price{display:none !important}',
     'html.kpdp-on .xans-product-detail .kpb-kakao{display:none !important}',
     'html.kpdp-on .kpdp .band.n11{display:none !important}',
-    'html.kpdp-on .kpdp .use4 strong em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:#263D40;color:#F5F1E8;font-size:11px;font-weight:700;vertical-align:2px}',
+    'html.kpdp-on .kpdp .use4 strong em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:#263D40;color:#F5F1E8;font-size:11px;font-weight:700;line-height:1;flex:0 0 20px}',
+    'html.kpdp-on .kpdp .use4 strong{display:flex !important;align-items:center;line-height:20px}',
     'html.kpdp-on .kpdp .steps li strong{display:block;font-size:17px;color:#263D40;margin-bottom:6px;line-height:1.4}',
     'html.kpdp-on .kpdp .steps li span{display:block;line-height:1.6}',
     'html.kpdp-on .kpdp .spim{background:#EEEADF !important;aspect-ratio:1/1 !important}',
@@ -131,6 +132,17 @@
     'html.kpdp-on .headingArea h1.kpb-h1{margin-top:0 !important}',
     'html.kpdp-on #optionG .xans-product-addproduct,html.kpdp-on #optionG .wp-dm,html.kpdp-on #optionG .naver-kakao-pay{display:none !important}',
     'html.kpdp-on .kpdp .b3 span strong{margin-right:.4em}',
+    /* v35 (12/5 세흠 ver7-2) */
+    'html.kpdp-on #optionG .wp-opt-box2{margin-top:6px !important}',
+    'html.kpdp-on #optionG #totalPrice{padding:6px 0 !important}',
+    'html.kpdp-on #optionG .productOption{margin-bottom:0 !important}',
+    'html.kpdp-on #optionG tr.custom-opt-row>td{padding-bottom:0 !important}',
+    'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{margin-top:10px !important;padding:0 !important;background:transparent !important;box-shadow:none !important}',
+    'html.kpdp-on #optionG .productAction .ec-base-button.gColumn,html.kpdp-on #optionG .productAction{background-color:#FAF7F1 !important}',
+    'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{background:transparent !important}',
+    'html.kpdp-on #prdDetail.tab-conts{margin-bottom:0 !important}',
+    'html.kpdp-on .kprv{padding-top:64px !important}',
+    '@media (max-width:768px){html.kpdp-on .kprv{padding-top:40px !important}}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
     ' .kpg-tw{order:2}',
@@ -416,12 +428,12 @@
     var kp = document.querySelector('.kpdp');
     if (!kp) return false;
     var li = kp.querySelectorAll('.band.n10 .bnf ul li');
-    if (li.length === 3 && li[0].getAttribute('data-kp') !== '2') {
+    if (li.length === 3 && li[0].getAttribute('data-kp') !== '3') {
       // v34: 위(덜덜거림)·아래(마사지건 비교)와 겹치지 않게 = 제품력(무게·특허 손잡이·배터리)
-      var T = [['62g 펜 하나에 4가지 모드·15단계', '손에 쥐는 크기에 강도는 1단계씩 섬세하게 골라요.'],
-               ['특허받은 무전류 손잡이', '쥐는 손엔 전류가 흐르지 않고, 팁이 닿은 곳에만 자극이 가요.'],
+      var T = [['1분이면 충분해요', '뭉친 곳에 대고 딱 1분, 짧은 시간에 근육이 개운하게 풀려요.'],
+               ['62g 펜 하나에 4가지 모드·15단계', '손에 쥐는 크기에 강도는 1단계씩 섬세하게 골라요.'],
                ['30분 충전으로 최대 10시간', 'USB-C 급속 충전, 한 번 채우면 넉넉하게 써요.']];
-      [].forEach.call(li, function (x, i) { x.setAttribute('data-kp', '2'); x.innerHTML = '<strong>' + T[i][0] + '</strong> ' + T[i][1]; });
+      [].forEach.call(li, function (x, i) { x.setAttribute('data-kp', '3'); x.innerHTML = '<strong>' + T[i][0] + '</strong> ' + T[i][1]; });
     }
     var mg = kp.querySelector('.asset.hasimg img');
     if (mg && mg.src.indexOf(IMG2.mg) < 0) mg.src = BASE + IMG2.mg;
