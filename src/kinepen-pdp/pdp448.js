@@ -8,11 +8,9 @@
   var BASE = 'https://tenex-reports.vercel.app/kinepen-pdp/';
   var MEDIA = [
     { v: 'g_t1.mp4', p: 'g_t1_poster.jpg' },
+    { i: 'g_t2g.jpg', p: 'g_t2g_t.jpg' },   // v34: 키네펜+부스터젤 복귀(배경 세이지 그린), 부위 사진 3장 제외
     { v: 'g_t4.mp4', p: 'g_t4_poster.jpg' },
     { v: 'g_t5.mp4', p: 'g_t5_poster.jpg' },
-    { i: 'g_p_neck.jpg', p: 'g_p_neck_t.jpg' },   // v33: 흰 배경 제품컷(g_t2) 빼고 부위별 사용 사진
-    { i: 'g_p_arm.jpg', p: 'g_p_arm_t.jpg' },
-    { i: 'g_p_calf.jpg', p: 'g_p_calf_t.jpg' },
     { v: 'g_t6.mp4', p: 'g_t6_poster.jpg' }
   ];
   var TAGS = ['무료배송', '정품등록 시 1년 무상 A/S', '특허 무전류 손잡이'];  // KC 인증·특허 KINE-PULSE = 근거번호 미확인으로 공개 전 제외(12/5)
@@ -126,6 +124,13 @@
     '.kpdp .kpwv path{fill:none;stroke:#263D40;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}',
     '.kpdp .kpsb{position:relative;height:3px;margin:14px 0 0;border-radius:3px;background:#E3DED2;overflow:hidden}',
     '.kpdp .kpsb i{position:absolute;top:0;left:0;height:100%;border-radius:3px;background:#263D40;transition:transform .08s linear}',
+    /* v34 (12/5 세흠 ver7) */
+    'html.kpdp-on #kmReviewBelow review-photo-widget,html.kpdp-on #kmReviewBelow review-board-widget{display:none !important}',
+    'html.kpdp-on .infoArea .detail-review-box,html.kpdp-on .headingArea .kpb-badge,html.kpdp-on .headingArea .b_wish,html.kpdp-on .headingArea .b_share,html.kpdp-on .headingArea .social_lnk{display:none !important}',
+    'html.kpdp-on .infoArea .headingArea{padding-top:0 !important;margin-top:0 !important;min-height:0 !important}',
+    'html.kpdp-on .headingArea h1.kpb-h1{margin-top:0 !important}',
+    'html.kpdp-on #optionG .xans-product-addproduct,html.kpdp-on #optionG .wp-dm,html.kpdp-on #optionG .naver-kakao-pay{display:none !important}',
+    'html.kpdp-on .kpdp .b3 span strong{margin-right:.4em}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
     ' .kpg-tw{order:2}',
@@ -380,7 +385,7 @@
   }
 
   // v33: 상세 문구·이미지 손질 (모바일 상세는 에디터가 class를 지우므로 구조로 찾는다)
-  var IMG2 = { mg: 'c15_v2.jpg', spec: 'spec_pen_v2.jpg' };
+  var IMG2 = { mg: 'c15_v3.jpg', spec: 'spec_pen_v2.jpg' };
   function wavePath(type, W) {
     var pts = [], x, y, P = { 1: 40, 2: 110, 3: 64, 4: 9 }[type];
     for (x = 0; x <= W + P; x += (type === 2 ? 2 : 1)) {
@@ -411,11 +416,12 @@
     var kp = document.querySelector('.kpdp');
     if (!kp) return false;
     var li = kp.querySelectorAll('.band.n10 .bnf ul li');
-    if (li.length === 3 && !li[0].getAttribute('data-kp')) {
-      var T = [['뭉친 지점에만 정확히', '짚은 곳에 자극을 모아요.'],
-               ['근육 깊은 곳까지', '마사지건이 닿기 어려운 곳까지 전달돼요.'],
-               ['운동 후 뭉친 근육 수축·이완', '근육을 직접 움직여 풀어줘요.']];
-      [].forEach.call(li, function (x, i) { x.setAttribute('data-kp', '1'); x.innerHTML = '<strong>' + T[i][0] + '</strong> ' + T[i][1]; });
+    if (li.length === 3 && li[0].getAttribute('data-kp') !== '2') {
+      // v34: 위(덜덜거림)·아래(마사지건 비교)와 겹치지 않게 = 제품력(무게·특허 손잡이·배터리)
+      var T = [['62g 펜 하나에 4가지 모드·15단계', '손에 쥐는 크기에 강도는 1단계씩 섬세하게 골라요.'],
+               ['특허받은 무전류 손잡이', '쥐는 손엔 전류가 흐르지 않고, 팁이 닿은 곳에만 자극이 가요.'],
+               ['30분 충전으로 최대 10시간', 'USB-C 급속 충전, 한 번 채우면 넉넉하게 써요.']];
+      [].forEach.call(li, function (x, i) { x.setAttribute('data-kp', '2'); x.innerHTML = '<strong>' + T[i][0] + '</strong> ' + T[i][1]; });
     }
     var mg = kp.querySelector('.asset.hasimg img');
     if (mg && mg.src.indexOf(IMG2.mg) < 0) mg.src = BASE + IMG2.mg;
@@ -425,6 +431,15 @@
       var k = r.querySelector('span'), v = r.querySelector('strong');
       if (k && v && /구성품/.test(k.textContent) && !/파우치/.test(v.textContent)) v.textContent = '본체 · 충전 케이블 · 부스터젤 · 파우치 · 설명서';
     });
+    var ms = kp.querySelectorAll('.steps.nocount li');
+    if (ms.length === 4 && ms[0].getAttribute('data-kp') !== '2') {
+      // v34: 바이블 모드 1·2 = 운동신경(근육), 3·4 = 감각신경(근육은 안 뜀) → 쉬운 말로
+      var M = [['모드 1 · 근육 타겟', '쭉~ 근육을 꽉 짜줘요. 오래 뭉친 곳에.'],
+               ['모드 2 · 근육 타겟', '쿵쿵쿵 리듬감 있게 수축·이완해요. 운동 후에.'],
+               ['모드 3 · 신경 타겟', '근육은 가만히, 톡톡 부드럽게 달래줘요. 관절 주변이 뻐근할 때.'],
+               ['모드 4 · 신경 타겟', '자글자글 잔잔한 자극으로 편안하게. 저린 느낌이 들 때.']];
+      [].forEach.call(ms, function (x, i) { x.setAttribute('data-kp', '2'); x.innerHTML = '<span><strong>' + M[i][0] + '</strong>' + M[i][1] + '</span>'; });
+    }
     return true;
   }
 
