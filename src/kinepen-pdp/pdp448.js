@@ -144,13 +144,18 @@
     'html.kpdp-on .kprv{padding-top:64px !important}',
     /* v36 (12/6 세흠 ver7-3): 사용법 숫자 정중앙 / 마사지건 비교 띠배너 */
     'html.kpdp-on .kpdp .use4 strong em{display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;padding:0 .7px 0 0 !important;letter-spacing:0 !important;text-indent:0 !important;line-height:1 !important;font-variant-numeric:tabular-nums;text-box:trim-both cap alphabetic}',
-    '.kpdp .kpcb{position:absolute;top:6%;left:0;right:0;display:flex;justify-content:space-between;z-index:2;pointer-events:none}',
-    '.kpdp .kpcb>div{width:calc(50% - 2px);box-sizing:border-box;padding:14px 4%;color:#fff;text-align:left}',
-    '.kpdp .kpcb .a{background:#6E5446}',
-    '.kpdp .kpcb .b{background:#263D40}',
-    '.kpdp .kpcb strong{display:block;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-0.3px;color:#fff}',
-    '.kpdp .kpcb span{display:block;margin-top:3px;font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-0.3px;color:rgba(255,255,255,.92);white-space:nowrap}',
-    '@media (max-width:1024px){.kpdp .kpcb{top:3%}.kpdp .kpcb>div{padding:7px 12px}.kpdp .kpcb strong{font-size:17px;line-height:1.25}.kpdp .kpcb span{font-size:14px;line-height:1.3;margin-top:1px}}',
+    '.kpdp .kpcb{position:absolute;top:6%;left:0;right:0;display:flex;z-index:2;pointer-events:none}',
+    '.kpdp .kpcb>div{width:50%;box-sizing:border-box;padding:0 4%;text-align:left}',
+    '.kpdp .kpcb strong{display:block;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-0.3px}',
+    '.kpdp .kpcb i{display:block;width:24px;height:3px;border-radius:2px;margin:10px 0 9px}',
+    '.kpdp .kpcb span{display:block;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-0.3px;white-space:nowrap}',
+    '.kpdp .kpcb .a strong{color:#fff;text-shadow:0 1px 6px rgba(70,45,30,.25)}',
+    '.kpdp .kpcb .a i{background:#ECE7E1}',
+    '.kpdp .kpcb .a span{color:#fff;text-shadow:0 1px 6px rgba(70,45,30,.25)}',
+    '.kpdp .kpcb .b strong{color:#263D40}',
+    '.kpdp .kpcb .b i{background:#C59B8D}',
+    '.kpdp .kpcb .b span{color:#3E4A4A}',
+    '@media (max-width:1024px){.kpdp .kpcb{top:5%}.kpdp .kpcb>div{padding:0 12px}.kpdp .kpcb strong{font-size:17px;line-height:1.25}.kpdp .kpcb i{width:20px;margin:7px 0 6px}.kpdp .kpcb span{font-size:14px;line-height:1.3}}',
     '@media (max-width:768px){html.kpdp-on .kprv{padding-top:40px !important}}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
@@ -446,8 +451,8 @@
     }
     var mg = kp.querySelector('.asset.hasimg img');
     if (mg && mg.src.indexOf(IMG2.mg) < 0) mg.src = BASE + IMG2.mg;
-    // v36: 이미지 속 작은 글씨 자리 = HTML 띠배너 (모바일에서도 글씨 크기 유지)
-    if (mg && !mg.parentNode.querySelector('.kpcb')) mg.parentNode.appendChild(el('div', 'kpcb', '<div class="a"><strong>마사지건</strong><span>겉에서 두드려요</span></div><div class="b"><strong>키네펜</strong><span>짚어서 근육을 움직여요</span></div>'));
+    // v36: 이미지 속 작은 글씨 자리 = HTML 글씨(원래 디자인, 띠 배경 X — 12/6 세흠) (모바일에서도 글씨 크기 유지)
+    if (mg && !mg.parentNode.querySelector('.kpcb')) mg.parentNode.appendChild(el('div', 'kpcb', '<div class="a"><strong>마사지건</strong><i></i><span>겉에서 두드려요</span></div><div class="b"><strong>키네펜</strong><i></i><span>짚어서 근육을 움직여요</span></div>'));
     var sp = kp.querySelector('.spim img');
     if (sp && sp.src.indexOf(IMG2.spec) < 0) sp.src = BASE + IMG2.spec;
     [].forEach.call(kp.querySelectorAll('.spec2 .r'), function (r) {
