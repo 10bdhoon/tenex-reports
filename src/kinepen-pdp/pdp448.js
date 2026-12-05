@@ -1,4 +1,4 @@
-/* 키네펜(448) 상단 갤러리·구매영역 v29 디자인 (2026-12-05, 세흠 요청)
+/* 키네펜(448) 상단 갤러리·구매영역 v29 (v36: 12/6 모드문구·비교 띠배너·사용법 숫자 중앙) 디자인 (2026-12-05, 세흠 요청)
  * kinemedical-fix.js 가 448 페이지에서만 불러온다. 장바구니·구매·옵션 등 결제 기능은 건드리지 않고
  * 갤러리 교체 + 제목/뱃지/태그 주입 + 생김새(CSS)만 바꾼다. 문제 시 fix.js 스위치만 끄면 원상복구.
  */
@@ -142,6 +142,15 @@
     'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{background:transparent !important}',
     'html.kpdp-on #prdDetail.tab-conts{margin-bottom:0 !important}',
     'html.kpdp-on .kprv{padding-top:64px !important}',
+    /* v36 (12/6 세흠 ver7-3): 사용법 숫자 정중앙 / 마사지건 비교 띠배너 */
+    'html.kpdp-on .kpdp .use4 strong em{display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;padding:0 .7px 0 0 !important;letter-spacing:0 !important;text-indent:0 !important;line-height:1 !important;font-variant-numeric:tabular-nums;text-box:trim-both cap alphabetic}',
+    '.kpdp .kpcb{position:absolute;top:6%;left:0;right:0;display:flex;justify-content:space-between;z-index:2;pointer-events:none}',
+    '.kpdp .kpcb>div{width:calc(50% - 2px);box-sizing:border-box;padding:14px 4%;color:#fff;text-align:left}',
+    '.kpdp .kpcb .a{background:#6E5446}',
+    '.kpdp .kpcb .b{background:#263D40}',
+    '.kpdp .kpcb strong{display:block;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-0.3px;color:#fff}',
+    '.kpdp .kpcb span{display:block;margin-top:3px;font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-0.3px;color:rgba(255,255,255,.92);white-space:nowrap}',
+    '@media (max-width:1024px){.kpdp .kpcb{top:3%}.kpdp .kpcb>div{padding:7px 12px}.kpdp .kpcb strong{font-size:17px;line-height:1.25}.kpdp .kpcb span{font-size:14px;line-height:1.3;margin-top:1px}}',
     '@media (max-width:768px){html.kpdp-on .kprv{padding-top:40px !important}}',
     '@media (max-width:1024px){',
     ' .kpg{grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:0 16px}',
@@ -397,7 +406,7 @@
   }
 
   // v33: 상세 문구·이미지 손질 (모바일 상세는 에디터가 class를 지우므로 구조로 찾는다)
-  var IMG2 = { mg: 'c15_v3.jpg', spec: 'spec_pen_v2.jpg' };
+  var IMG2 = { mg: 'c15_v4.jpg', spec: 'spec_pen_v2.jpg' };
   function wavePath(type, W) {
     var pts = [], x, y, P = { 1: 40, 2: 110, 3: 64, 4: 9 }[type];
     for (x = 0; x <= W + P; x += (type === 2 ? 2 : 1)) {
@@ -437,6 +446,8 @@
     }
     var mg = kp.querySelector('.asset.hasimg img');
     if (mg && mg.src.indexOf(IMG2.mg) < 0) mg.src = BASE + IMG2.mg;
+    // v36: 이미지 속 작은 글씨 자리 = HTML 띠배너 (모바일에서도 글씨 크기 유지)
+    if (mg && !mg.parentNode.querySelector('.kpcb')) mg.parentNode.appendChild(el('div', 'kpcb', '<div class="a"><strong>마사지건</strong><span>겉에서 두드려요</span></div><div class="b"><strong>키네펜</strong><span>짚어서 근육을 움직여요</span></div>'));
     var sp = kp.querySelector('.spim img');
     if (sp && sp.src.indexOf(IMG2.spec) < 0) sp.src = BASE + IMG2.spec;
     [].forEach.call(kp.querySelectorAll('.spec2 .r'), function (r) {
@@ -444,13 +455,14 @@
       if (k && v && /구성품/.test(k.textContent) && !/파우치/.test(v.textContent)) v.textContent = '본체 · 충전 케이블 · 부스터젤 · 파우치 · 설명서';
     });
     var ms = kp.querySelectorAll('.steps.nocount li');
-    if (ms.length === 4 && ms[0].getAttribute('data-kp') !== '2') {
+    if (ms.length === 4 && ms[0].getAttribute('data-kp') !== '3') {
       // v34: 바이블 모드 1·2 = 운동신경(근육), 3·4 = 감각신경(근육은 안 뜀) → 쉬운 말로
-      var M = [['모드 1 · 근육 타겟', '쭉~ 근육을 꽉 짜줘요. 오래 뭉친 곳에.'],
-               ['모드 2 · 근육 타겟', '쿵쿵쿵 리듬감 있게 수축·이완해요. 운동 후에.'],
-               ['모드 3 · 신경 타겟', '근육은 가만히, 톡톡 부드럽게 달래줘요. 관절 주변이 뻐근할 때.'],
-               ['모드 4 · 신경 타겟', '자글자글 잔잔한 자극으로 편안하게. 저린 느낌이 들 때.']];
-      [].forEach.call(ms, function (x, i) { x.setAttribute('data-kp', '2'); x.innerHTML = '<span><strong>' + M[i][0] + '</strong>' + M[i][1] + '</span>'; });
+      // v36 (12/6 세흠): 부위·증상 표현 없이 '어떨 때 쓰는 모드'만 (보건소 리스크)
+      var M = [['모드 1 · 근육 타겟', '운동 후 리듬감 있게 근육을 풀어주고 싶을 때'],
+               ['모드 2 · 근육 타겟', '뭉친 근육을 강하고 확실하게 풀고 싶을 때'],
+               ['모드 3 · 신경 타겟', '부드럽고 가볍게 쓰고 싶을 때'],
+               ['모드 4 · 신경 타겟', '잔잔한 자극으로 편안하게 쉬고 싶을 때']];
+      [].forEach.call(ms, function (x, i) { x.setAttribute('data-kp', '3'); x.innerHTML = '<span><strong>' + M[i][0] + '</strong>' + M[i][1] + '</span>'; });
     }
     return true;
   }
