@@ -68,7 +68,8 @@
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-name{flex:1 1 auto;min-width:0;word-break:keep-all;font-size:15px;font-weight:500;color:#292E2E;text-align:left}',
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}',
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right .opt-total-price{white-space:nowrap}',
-    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right .icon-free{position:static !important;inset:auto !important;transform:none !important;margin:0 !important;font-size:11px !important;line-height:1 !important;padding:5px 9px !important;border-radius:999px !important;white-space:nowrap}',
+    /* 무료배송 뱃지는 카드에서 뺌 — 바로 위 태그 #무료배송과 중복 (12/11 세흠, 448과 동일) */
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .icon-free{display:none !important}',
     'html.kpdp-on #optionG .productSet,html.kpdp-on #optionG .productSet .title,html.kpdp-on #optionG .productSet ul.product,html.kpdp-on #optionG #totalPrice,html.kpdp-on #optionG .wp-opt-box3{background:transparent !important}',
     /* 모바일은 스크롤 시 #optionG.active = 하단 고정 시트(장바구니|리뷰 + 구매) → 스킨 배치 그대로 두고 배너만 숨김 */
     'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
