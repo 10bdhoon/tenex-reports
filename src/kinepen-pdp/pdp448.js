@@ -62,6 +62,13 @@
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .opt-amounts{margin:0 !important;padding:0 !important}',
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kp-orig,html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kp-rate,html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .unit-price{display:none !important}',
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .opt-total-price{font-size:15px !important;font-weight:700 !important;color:#292E2E !important}',
+    /* 12/11 세흠: 옵션 카드 정렬 — 옵션명(왼쪽, 줄바꿈 허용) | 가격+무료배송(오른쪽 세로 정렬). 모바일 줄 어긋남·무료배송 뱃지 떠있던 문제 */
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li{padding:16px 18px !important}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .opt-title{padding:0 !important;gap:14px;align-items:center !important;line-height:1.45}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-name{flex:1 1 auto;min-width:0;word-break:keep-all;font-size:15px;font-weight:500;color:#292E2E;text-align:left}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right .opt-total-price{white-space:nowrap}',
+    'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right .icon-free{position:static !important;inset:auto !important;transform:none !important;margin:0 !important;font-size:11px !important;line-height:1 !important;padding:5px 9px !important;border-radius:999px !important;white-space:nowrap}',
     'html.kpdp-on #optionG .productSet,html.kpdp-on #optionG .productSet .title,html.kpdp-on #optionG .productSet ul.product,html.kpdp-on #optionG #totalPrice,html.kpdp-on #optionG .wp-opt-box3{background:transparent !important}',
     /* 모바일은 스크롤 시 #optionG.active = 하단 고정 시트(장바구니|리뷰 + 구매) → 스킨 배치 그대로 두고 배너만 숨김 */
     'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
@@ -474,13 +481,32 @@
     return true;
   }
 
+  // 12/11: 옵션 카드 = 옵션명 | (가격 / 무료배송) 2단 정렬. 옵션명이 텍스트 노드라 span으로 감싼다(결제 로직은 li/label 기준이라 무영향)
+  function fixOpt() {
+    var lis = document.querySelectorAll('#optionG ul.ec-product-radio[option_product_no]>li');
+    if (!lis.length) return false;
+    [].forEach.call(lis, function (li) {
+      var t = li.querySelector('.opt-title');
+      if (!t || t.querySelector('.kpo-right')) return;
+      var name = el('span', 'kpo-name');
+      [].slice.call(t.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) { name.textContent += n.nodeValue.trim(); n.remove(); } });
+      var right = el('div', 'kpo-right');
+      var am = t.querySelector('.opt-amounts'), fr = t.querySelector('.icon-free');
+      if (am) right.appendChild(am);
+      if (fr) right.appendChild(fr);
+      t.insertBefore(name, t.firstChild);
+      t.appendChild(right);
+    });
+    return true;
+  }
+
   function run() {
     if (!document.getElementById('kpdp448-css')) {
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars(), i = buildWaves(), j = fixCopy();
-    return a && b && c && d && e && f && g && h && i && j;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars(), i = buildWaves(), j = fixCopy(), k = fixOpt();
+    return a && b && c && d && e && f && g && h && i && j && k;
   }
 
   var tries = 0;
