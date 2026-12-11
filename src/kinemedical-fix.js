@@ -4,14 +4,14 @@
   try {
     var KPDP_PUBLIC = true;
     var u = location.pathname + location.search;
-    if (!/\/(448|488)(\/|$)|product_no=(448|488)(&|$)/.test(u)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인)
+    if (!/\/(448|488)(\/|$)/.test(location.pathname) && !/[?&]product_no=(448|488)(&|$)/.test(location.search)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인)
     var q = new URLSearchParams(location.search).get('kpdp');
     if (q === '1') sessionStorage.setItem('kpdp', '1');
     if (q === '0') sessionStorage.removeItem('kpdp');
     if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
     if (q === '0') return;
     var s = document.createElement('script');
-    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261211b';
+    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261211c';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
