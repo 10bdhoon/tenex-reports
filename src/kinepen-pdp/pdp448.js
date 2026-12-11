@@ -70,6 +70,14 @@
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .kpo-right .opt-total-price{white-space:nowrap}',
     /* 무료배송 뱃지는 카드에서 뺌 — 바로 위 태그 #무료배송과 중복 (12/11 세흠, 448과 동일) */
     'html.kpdp-on #optionG ul.ec-product-radio[option_product_no]>li .icon-free{display:none !important}',
+    /* 12/11 세흠: 488(베이브 공구) 구매버튼 아래 사은품 스티커 */
+    '.kpb-stk{display:flex;justify-content:center;margin:22px 0 6px;padding:0}',
+    '.kpb-stk .s{position:relative;display:inline-flex;align-items:center;gap:10px;padding:11px 20px 11px 12px;background:#FFFDF8;border:1.5px dashed #C59B8E;border-radius:14px;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(38,61,64,.12),0 1px 0 rgba(38,61,64,.06)}',
+    '.kpb-stk .s:before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:16px;margin-left:-27px;background:rgba(197,155,142,.35);transform:rotate(3deg);border-radius:2px}',
+    '.kpb-stk .b{flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#fff;background:#C59B8E;border-radius:999px;padding:5px 10px;line-height:1}',
+    '.kpb-stk .t{font-size:16px;font-weight:700;letter-spacing:-.03em;color:#263D40;white-space:nowrap}',
+    '.kpb-stk .t em{font-style:normal;color:#C59B8E}',
+    '@media (max-width:1024px){html.kpdp-on #optionG.active .kpb-stk{display:none !important}.kpb-stk .t{font-size:15px}}',
     'html.kpdp-on #optionG .productSet,html.kpdp-on #optionG .productSet .title,html.kpdp-on #optionG .productSet ul.product,html.kpdp-on #optionG #totalPrice,html.kpdp-on #optionG .wp-opt-box3{background:transparent !important}',
     /* 모바일은 스크롤 시 #optionG.active = 하단 고정 시트(장바구니|리뷰 + 구매) → 스킨 배치 그대로 두고 배너만 숨김 */
     'html.kpdp-on #optionG:not(.active) .productAction .ec-base-button.gColumn{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}',
@@ -503,13 +511,25 @@
     return true;
   }
 
+  // 12/11: 488(베이브 공구)만 — 구매버튼 아래 "[선착순 50명] 1세대 도수펜 무료 증정" 스티커
+  function addSticker() {
+    if (!(/\/488(\/|$)/.test(location.pathname) || /[?&]product_no=488(&|$)/.test(location.search))) return true;
+    var btns = document.querySelector('.xans-product-detail .productAction .ec-base-button.gColumn');
+    if (!btns) return false;
+    if (document.querySelector('.kpb-stk')) return true;
+    var st = el('div', 'kpb-stk', '<div class="s"><span class="b">선착순 50명</span><span class="t">1세대 도수펜 <em>무료 증정</em></span></div>');
+    var after = btns.nextElementSibling && btns.nextElementSibling.classList.contains('kpb-kakao') ? btns.nextElementSibling : btns;
+    after.parentNode.insertBefore(st, after.nextSibling);
+    return true;
+  }
+
   function run() {
     if (!document.getElementById('kpdp448-css')) {
       var s = el('style'); s.id = 'kpdp448-css'; s.textContent = css; document.head.appendChild(s);
     }
     document.documentElement.classList.add('kpdp-on');
-    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars(), i = buildWaves(), j = fixCopy(), k = fixOpt();
-    return a && b && c && d && e && f && g && h && i && j && k;
+    var a = buildGallery(), b = buildBuy(), c = buildPrice(), d = moveKakao(), e = buildReview(), f = fixVideo(), g = layoutPC(), h = addScrollBars(), i = buildWaves(), j = fixCopy(), k = fixOpt(), l = addSticker();
+    return a && b && c && d && e && f && g && h && i && j && k && l;
   }
 
   var tries = 0;
