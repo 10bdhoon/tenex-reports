@@ -488,7 +488,9 @@
     [].forEach.call(lis, function (li) {
       var t = li.querySelector('.opt-title');
       if (!t || t.querySelector('.kpo-right')) return;
-      var name = el('span', 'kpo-name');
+      // 448은 다른 스크립트가 이미 .kp-name으로 감싸둠 → 그걸 재사용, 없으면(488) 텍스트 노드를 감싼다
+      var name = t.querySelector('.kp-name') || el('span');
+      name.classList.add('kpo-name');
       [].slice.call(t.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) { name.textContent += n.nodeValue.trim(); n.remove(); } });
       var right = el('div', 'kpo-right');
       var am = t.querySelector('.opt-amounts'), fr = t.querySelector('.icon-free');
