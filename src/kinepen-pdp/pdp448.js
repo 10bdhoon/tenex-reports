@@ -511,13 +511,13 @@
     return true;
   }
 
-  // 12/11: 488(베이브 공구)만 — 구매버튼 아래 "[선착순 50명] 1세대 도수펜 무료 증정" 스티커
+  // 12/11: 488(베이브 공구)만 — 구매버튼 아래 "[선착순 50명] 1세대 도수펜 1개 무료 증정" 스티커
   function addSticker() {
     if (!(/\/488(\/|$)/.test(location.pathname) || /[?&]product_no=488(&|$)/.test(location.search))) return true;
     var btns = document.querySelector('.xans-product-detail .productAction .ec-base-button.gColumn');
     if (!btns) return false;
     if (document.querySelector('.kpb-stk')) return true;
-    var st = el('div', 'kpb-stk', '<div class="s"><span class="b">선착순 50명</span><span class="t">1세대 도수펜 <em>무료 증정</em></span></div>');
+    var st = el('div', 'kpb-stk', '<div class="s"><span class="b">선착순 50명</span><span class="t">1세대 도수펜 1개 <em>무료 증정</em></span></div>');
     var after = btns.nextElementSibling && btns.nextElementSibling.classList.contains('kpb-kakao') ? btns.nextElementSibling : btns;
     after.parentNode.insertBefore(st, after.nextSibling);
     return true;
