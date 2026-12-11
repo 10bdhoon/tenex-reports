@@ -13,6 +13,8 @@
     { v: 'g_t5.mp4', p: 'g_t5_poster.jpg' },
     { v: 'g_t6.mp4', p: 'g_t6_poster.jpg' }
   ];
+  // 488(베이브 공구)만 두 번째 썸네일 = 베이브 공구 썸네일 (12/11 세흠)
+  if (/\/488(\/|$)|product_no=488(&|$)/.test(location.pathname + location.search)) MEDIA[1] = { i: 'g_t2_babe.jpg', p: 'g_t2_babe_t.jpg' };
   var TAGS = ['무료배송', '정품등록 시 1년 무상 A/S', '특허 무전류 손잡이'];  // KC 인증·특허 KINE-PULSE = 근거번호 미확인으로 공개 전 제외(12/5)
   var SUB = '뭉친 곳을 콕 집어 저주파 전기를 흘리는 펜 타입 EMS 마사지기. 2갈래 전극 팁과 15단계 미세 강도 조절로 목·어깨부터 손목·발목·발바닥까지, 뭉치고 뻐근한 부위를 간편하게 관리해요.';
 
