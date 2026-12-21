@@ -437,3 +437,25 @@
     if (t.closest('#NaverChk_Button') || t.closest('.npay_storebtn_bx') || t.closest('#NPAY_BUTTON_BOX_ID')) fire();
   }, true);
 })();
+
+// ── 회원가입 페이지 카카오 버튼 (2026-12-21 세흠) ─────────────────────
+//   네이버 버튼 주석처리 후 카카오 혼자 50% 폭으로 남음 → 가로 꽉 + 쇼핑패스포트 화면 톤, 문구 "카카오로 시작하기".
+//   join.html(+ agreement) 에서만 동작. 로그인 화면은 무영향.
+(function () {
+  try {
+    if (!/\/member\/(join|agreement)\.html/.test(location.pathname)) return;
+    var css = document.createElement('style');
+    css.id = 'km-join-kakao';
+    css.textContent =
+      '.login__sns{display:block !important;}' +
+      '.login__sns .btnKakao:not(.wp-sample){display:block !important;width:100% !important;height:52px !important;line-height:52px !important;' +
+      'margin:0 0 8px !important;padding-left:0 !important;border-radius:12px !important;font-size:15px !important;font-weight:700 !important;' +
+      'background-position:20px 50% !important;background-size:20px auto !important;box-sizing:border-box;}';
+    (document.head || document.documentElement).appendChild(css);
+    var relabel = function () {
+      var bs = document.querySelectorAll('.login__sns .btnKakao:not(.wp-sample)');
+      for (var i = 0; i < bs.length; i++) if (bs[i].textContent.trim() !== '카카오로 시작하기') bs[i].textContent = '카카오로 시작하기';
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabel); else relabel();
+  } catch (e) {}
+})();
