@@ -16,6 +16,9 @@
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+h1,h2,h3,h4,.lead,.closing,.mv b,.cv h3,.copy span,figcaption,.tag,li{text-wrap:balance}
+p,dd,.bens span,.trio span,.steps3 span,.tl b,.tl span{text-wrap:pretty}
+.nw{white-space:nowrap}
 a{color:inherit}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
@@ -111,8 +114,9 @@ nav a[aria-current=page]{color:var(--ink);font-weight:800}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
 .card-t{font-weight:700;font-size:15px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);height:300px;margin-top:28px;align-items:end;border-bottom:1px solid var(--line)}
-.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);flex:1;min-height:300px;margin-top:28px;align-items:stretch;border-bottom:1px solid var(--line)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.grid2>.card:first-child{display:flex;flex-direction:column}
 .val{font-weight:800;font-size:clamp(17px,2vw,24px);letter-spacing:-.02em;margin-bottom:8px;white-space:nowrap}
 .col.goal .val{color:var(--blue)}
 .fill{width:100%;max-width:92px;border-radius:10px 10px 0 0;background:var(--blue);min-height:8px;transform-origin:50% 100%}
@@ -120,7 +124,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:800}
 .chart.rv.in .fill{transform:scaleY(1);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--c,0) * 140ms + .1s)}
 .col.est .fill{background:#7d9cf0}
 .col.goal .fill{background:repeating-linear-gradient(-45deg,#e8eefc 0 7px,#d3defa 7px 14px);box-shadow:inset 0 0 0 2px var(--blue)}
-.xs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:12px;text-align:center}
+.xs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:12px;text-align:center}
 .xs b{display:block;font-size:15px}
 .xs span{font-size:13px;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
@@ -143,7 +147,8 @@ nav a[aria-current=page]{color:var(--ink);font-weight:800}
 .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-left:1px solid var(--line)}
 .prods figure{margin:0;padding:12px 8px 18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-left:1px solid var(--line)}
 .prods figure:first-child{border-left:0}
-.prods figcaption{font-size:13px;font-weight:700;text-align:center;color:var(--sub)}
+.prods figcaption{font-size:13px;font-weight:700;text-align:center;color:var(--ink);line-height:1.4}
+.prods figcaption small{display:block;font-weight:600;color:var(--mute)}
 .shot{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
 .brand.dark{background:var(--navy);border-color:var(--navy);color:#fff}
 .brand.dark .kind{color:#9db6ff}
@@ -417,9 +422,9 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,29,63,.07)}
    <div class="prod p-neck"><img src="careers-img/cs-25.webp" alt=""></div>
    <div class="prod p-pen"><img src="careers-img/es-808.webp" alt=""><span class="ring"></span><span class="ring r2"></span></div>
    <div class="prod p-warm"><img src="careers-img/ws-200.webp" alt=""></div>
-   <span class="tag t-neck">도수넥<small>CS-25</small></span>
-   <span class="tag t-pen">도수펜<small>ES-808</small></span>
-   <span class="tag t-warm">도수워머<small>WS-200</small></span>
+   <span class="tag t-neck">도수넥<small class="nw">CS-25</small></span>
+   <span class="tag t-pen">도수펜<small class="nw">ES-808</small></span>
+   <span class="tag t-warm">도수워머<small class="nw">WS-200</small></span>
   </div>
  </div>
 
@@ -429,7 +434,7 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,29,63,.07)}
   <div class="wrap">
    <div class="head">
     <p class="label">성장</p>
-    <h2>런칭 첫해 매출 15억,<br>2027년 목표는 100억입니다</h2>
+    <h2>2027년 목표는<br>매출 100억입니다</h2>
     <p class="lead">둘이서 시작했고, 제품을 낼 때마다 기록을 다시 썼습니다.</p>
    </div>
    <div class="grid2">
@@ -463,9 +468,9 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,29,63,.07)}
       <div class="chips"><span>키네펜</span><span>도수펜</span><span>도수넥</span><span>도수워머</span></div>
      </div>
      <div class="prods">
-      <figure><img src="careers-img/cs-25.jpg" alt="도수넥 CS-25"><figcaption>도수넥 CS-25</figcaption></figure>
-      <figure><img src="careers-img/es-808.jpg" alt="도수펜 ES-808"><figcaption>도수펜 ES-808</figcaption></figure>
-      <figure><img src="careers-img/ws-200.jpg" alt="도수워머 WS-200"><figcaption>도수워머 WS-200</figcaption></figure>
+      <figure><img src="careers-img/cs-25.jpg" alt="도수넥 CS-25"><figcaption>도수넥<small class="nw">CS-25</small></figcaption></figure>
+      <figure><img src="careers-img/es-808.jpg" alt="도수펜 ES-808"><figcaption>도수펜<small class="nw">ES-808</small></figcaption></figure>
+      <figure><img src="careers-img/ws-200.jpg" alt="도수워머 WS-200"><figcaption>도수워머<small class="nw">WS-200</small></figcaption></figure>
      </div>
     </article>
     <article class="brand">
@@ -565,7 +570,7 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,29,63,.07)}
    </div>
   </div>
   <div class="val-row">
-   <div><p class="label">AI 네이티브</p><h2>AI를<br>실무에 씁니다</h2></div>
+   <div><p class="label">AI 네이티브</p><h2>AI를 실무에 씁니다</h2></div>
    <div>
     <h3>사람은 판단하고, AI가 실행합니다.</h3>
     <p>대부분의 회사는 AI 도입을 검토 중입니다. 우리는 이미 그렇게 일하고 있습니다.</p>
@@ -701,7 +706,6 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,29,63,.07)}
 const MAIL = 'recruit@tenex.kr';
 
 const revenue = [
- {y:'2025', v:15, k:'실적', c:'act'},
  {y:'2026', v:20, k:'예상', c:'est', pre:'약 '},
  {y:'2027', v:100, k:'목표', c:'goal'},
  {y:'2030', v:500, k:'목표', c:'goal'}
@@ -713,6 +717,7 @@ const timeline = [
  ['2025.08', '도수넥 CS-25 런칭', '1달 만에 월매출 1억'],
  ['2025.11', '키네메디칼 리브랜딩', '브랜드 전면 개편'],
  ['2025.12', '도수펜 리뉴얼', '일매출 7,000만 기록'],
+ ['2026.03', '주식회사 테넥스 설립', '개인사업자에서 법인으로'],
  ['2026.08', '키네펜 런칭', '도수펜의 다음 세대'],
  ['2026.12', '뷰티 디바이스', '두 번째 사업 축 준비 시작']
 ];
@@ -863,7 +868,7 @@ const jobs = [
    {h:'근무 조건', items:['유연 근무','점심 식대','무제한 연차','최신 장비와 교육 지원']}
   ],
   rounds:['서류(+포트폴리오)','실무 면접','실무 과제','임원 면접','오퍼'],
-  send:'직접 기획, 촬영, 편집한 광고 소재 포트폴리오(가능하면 성과 지표 포함). 작업마다 목적과 타겟, 의도, 결과, 배운 점을 간단히 적어주세요'}
+  send:'직접 기획, 촬영, 편집한 광고 소재 포트폴리오', note:'가능하면 성과 지표도 함께 보내주세요. 작업마다 목적과 타겟, 의도, 결과, 배운 점을 간단히 적어주시면 좋습니다.'}
 ];
 
 const $ = s => document.querySelector(s);
@@ -932,6 +937,7 @@ drawJobs();
 // job detail
 const drawJob = j => {
  const subj = `[지원] ${j.title} — 이름`;
+ const subjHtml = `[지원] ${esc(j.title)} <span class="nw">— 이름</span>`;
  const others = jobs.filter(o => o.id !== j.id);
  const sec = x => `<div class="sec"><h3>${esc(x.h)}</h3>${x.items ? `<ul>${li(x.items)}</ul>` : x.groups.map(([g, it]) => `<h4>${esc(g)}</h4><ul>${li(it)}</ul>`).join('')}</div>`;
  $('#jobview').innerHTML = `
@@ -950,10 +956,10 @@ const drawJob = j => {
    <aside class="side">
     <div class="card">
      <h3>지원하기</h3>
-     <p>${esc(j.send)}${j.wanted ? '를 원티드로 보내주세요. 메일로 보내셔도 됩니다.' : '을 메일로 보내주세요.'}</p>
+     <p>${esc(j.send)}를 ${j.wanted ? '원티드로 보내주세요. 메일로 보내셔도 됩니다.' : '메일로 보내주세요.'}</p>${j.note ? `<p style="margin-top:8px">${esc(j.note)}</p>` : ''}
      ${j.wanted ? `<a class="btn" href="${j.wanted}" target="_blank" rel="noopener">원티드에서 지원하기 →</a>` : ''}
      <div class="copy"><span>${MAIL}</span><button type="button" data-copy="${MAIL}">주소 복사</button></div>
-     <div class="copy"><span style="font-weight:600">${esc(subj)}</span><button type="button" data-copy="${esc(subj)}">제목 복사</button></div>
+     <div class="copy"><span style="font-weight:600">${subjHtml}</span><button type="button" data-copy="${esc(subj)}">제목 복사</button></div>
      <a class="btn${j.wanted ? ' ghost' : ''}" href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}">메일로 지원하기 →</a>
     </div>
     <div class="card others">
