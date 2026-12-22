@@ -36,6 +36,8 @@
       '.detail-review-box .review-avg .jq-star svg path{fill:#1e44dd !important;stroke:none !important;}' +
       '.detail-review-box .grp_review point{display:inline-block !important;margin:0 2px 0 6px;font-weight:700;color:#111;vertical-align:middle;}' +
       '.xans-product-detail .infoArea .icon img[src*="/upload/benefit/"]{display:none !important;}' +
+      // 스킨이 #optionG .productOption 을 숨김(라디오형 옵션만 전제) → 셀렉트형 옵션 상품(385 부스터젤 등)은 옵션이 안 보임. 셀렉트형일 때만 노출 (2026-12-22 세흠)
+      '#optionG .productOption:has(select[option_style="select"]){display:block !important;}' +
       // 네이버페이 영역: 컨테이너 폭 꽉 채우고 초록 구매버튼만 가변, 바깥 여백 축소 (메아리셋 레퍼런스)
       '.naver-kakao-pay{margin:8px 0 !important;}' +
       '.naver-kakao-pay #NaverChk_Button{flex:1 1 auto;width:100%;min-width:0;margin-top:4px !important;}' +
