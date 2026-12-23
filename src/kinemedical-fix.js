@@ -441,3 +441,26 @@
 })();
 
 // 회원가입 카카오 버튼(2026-12-21 세흠)은 스킨 userCSS.css(.wp_login .login__sns)로 이관 — 스크립트 적용 시 반쪽 버튼 깜빡임 때문
+
+// ── 옵션 영역 안전장치 (2026-12-23 세흠) ─────────────────────────────
+//   스킨은 #optionG .productOption 을 숨겨두고 custom_opt.js가 커스텀 옵션박스(.wp-opt-wrap)를 그린 뒤에야 보여준다.
+//   콜라보/전용링크 상품(379·453·470 등 13개)은 그 스크립트가 박스를 못 그려 옵션이 통째로 안 보임 → 옵션 선택 불가 → 결제 불가.
+//   몇 초 뒤에도 박스가 없고 영역이 숨겨져 있으면 기본 옵션(라디오/셀렉트)을 그대로 노출한다.
+(function () {
+  try {
+    if (!/\/product\//.test(location.pathname)) return;
+    var st = document.createElement('style');
+    st.textContent = '#optionG .productOption.km-opt-show{display:block !important;}';
+    (document.head || document.documentElement).appendChild(st);
+    function check() {
+      document.querySelectorAll('#optionG .productOption').forEach(function (po) {
+        if (po.classList.contains('km-opt-show')) return;
+        if (!po.querySelector('[option_product_no]')) return;
+        if (po.querySelector('.wp-opt-wrap')) return;
+        if (getComputedStyle(po).display !== 'none') return;
+        po.classList.add('km-opt-show');
+      });
+    }
+    [1500, 3000, 6000].forEach(function (ms) { setTimeout(check, ms); });
+  } catch (e) {}
+})();
