@@ -4,7 +4,7 @@
   try {
     var KPDP_PUBLIC = true;
     var u = location.pathname + location.search;
-    if (!/\/(448|488)(\/|$)/.test(location.pathname) && !/[?&]product_no=(448|488)(&|$)/.test(location.search)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인)
+    if (!/\/(448|488|489)(\/|$)/.test(location.pathname) && !/[?&]product_no=(448|488|489)(&|$)/.test(location.search)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인), 489 = 스르르 요가 어필리에이트(12/23 세흠: 488과 동일, 포리핏 영상 확보 전까지 448 기본 영상)
     var q = new URLSearchParams(location.search).get('kpdp');
     if (q === '1') sessionStorage.setItem('kpdp', '1');
     if (q === '0') sessionStorage.removeItem('kpdp');
