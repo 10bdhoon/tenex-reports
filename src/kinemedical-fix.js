@@ -448,7 +448,7 @@
 //   몇 초 뒤에도 박스가 없고 영역이 숨겨져 있으면 기본 옵션(라디오/셀렉트)을 그대로 노출한다.
 (function () {
   try {
-    if (!/\/product\//.test(location.pathname)) return;
+    // 경로 조건 없음: 단축링크(/surl/P/470)는 주소에 /product/가 없다 → #optionG 있는 페이지면 동작
     var st = document.createElement('style');
     st.textContent = '#optionG .productOption.km-opt-show{display:block !important;}';
     (document.head || document.documentElement).appendChild(st);
