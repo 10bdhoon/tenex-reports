@@ -4,14 +4,14 @@
   try {
     var KPDP_PUBLIC = true;
     var u = location.pathname + location.search;
-    if (!/\/(448|488|489)(\/|$)/.test(location.pathname) && !/[?&]product_no=(448|488|489)(&|$)/.test(location.search)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인), 489 = 스르르 요가 어필리에이트(12/23 세흠: 488과 동일, 포리핏 영상 확보 전까지 448 기본 영상)
+    if (!/\/(448|488|489)(\/|$)/.test(location.pathname) && !/[?&]product_no=(448|488|489)(&|$)/.test(location.search)) return;  // 488 = 베이브 콜라보(12/11 세흠: 448과 동일 디자인), 489 = 스르르 요가 어필리에이트(12/23 세흠: 488과 동일, 썸네일 영상은 포리핏)
     var q = new URLSearchParams(location.search).get('kpdp');
     if (q === '1') sessionStorage.setItem('kpdp', '1');
     if (q === '0') sessionStorage.removeItem('kpdp');
     if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
     if (q === '0') return;
     var s = document.createElement('script');
-    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261211h';
+    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261223a';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
