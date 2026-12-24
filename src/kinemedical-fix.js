@@ -10,8 +10,11 @@
     if (q === '0') sessionStorage.removeItem('kpdp');
     if (!KPDP_PUBLIC && sessionStorage.getItem('kpdp') !== '1') return;
     if (q === '0') return;
+    if (window.__kpdp448) return;  // 12/24: 448은 SEO 코드(Head)가 먼저 불러옴 → 이미 실행됐으면 다시 안 부름
+    // 12/24 태훈 확정 개선안 = 448만 pdp448b.js(본문 교체 + 숨긴 구매 장치 복원 + 단품 미리 선택). 488/489는 기존 pdp448.js 그대로
+    var is448 = /\/448(\/|$)/.test(location.pathname) || /[?&]product_no=448(&|$)/.test(location.search);
     var s = document.createElement('script');
-    s.src = 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261223b';
+    s.src = is448 ? 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448b.js?v=20261224a' : 'https://tenex-reports.vercel.app/kinepen-pdp/pdp448.js?v=20261223b';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
