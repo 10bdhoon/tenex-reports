@@ -229,12 +229,12 @@
     ".kp2b .ybox .t1{font-size:20px;font-weight:900;line-height:1.45}",
     ".kp2b .ybox .t2{font-size:17px;font-weight:700;line-height:1.55}",
     ".kp2b .s04 .note{font-size:15px;color:#C9D6D3}",
-    ".kp2b .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border:0;border-radius:12px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-appearance:none;appearance:none}",
+    ".kp2b .cta{display:block;text-align:center;line-height:56px;padding:0 12px;width:100%;height:56px;border:0;border-radius:12px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-appearance:none;appearance:none}",
     ".kp2b .cta.dk{background:#23403B;color:#fff}",
     ".kp2b .s04 .ybox .cta.dk{background:#16221F}",
-    ".kp2b .cta.ln{background:#FAF7F1;color:#23403B;border:1.5px solid #23403B;height:50px;font-size:16px}",
+    ".kp2b .cta.ln{background:#FAF7F1;color:#23403B;border:1.5px solid #23403B;height:50px;line-height:47px;font-size:16px}",
     ".kp2b .cta.rd{background:#C62F2F;color:#fff}",
-    ".kp2b .cta.np{background:#fff;color:#16181D;border:1.5px solid #03C75A;height:52px;font-size:16px}",
+    ".kp2b .cta.np{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;background:#fff;color:#16181D;border:1.5px solid #03C75A;height:52px;font-size:16px}",
     ".kp2b .cta.np span{font-size:13px;font-weight:800;color:#fff;background:#03C75A;border-radius:4px;padding:1px 6px}",
     ".kp2b .score{display:flex;align-items:flex-end;gap:12px}",
     ".kp2b .score .n{font-size:44px;font-weight:800;line-height:1}",
@@ -327,12 +327,6 @@
     ".kp2b .spec .r b{font-weight:700;text-align:right}",
     ".kp2b .spec .r b em{color:#F2D3C9;font-weight:700}",
     ".kp2b .offer{padding:26px 20px 34px;display:flex;flex-direction:column;gap:12px}",
-    ".kp2b .offer .o1{font-size:22px;font-weight:800;line-height:1.35}",
-    ".kp2b .offer .o2{font-size:17px}",
-    ".kp2b .offer .o2 s{color:#5B6662}",
-    ".kp2b .offer .o2 em{font-size:22px}",
-    ".kp2b .offer .o2 b{font-size:22px;font-weight:800}",
-    ".kp2b .offer .o3{font-size:16px;color:#3F4A47}",
     ".kp2b .safe{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}",
     ".kp2b .safe p{font-size:17px;font-weight:700}",
     ".kp2b .safe i{font-style:normal;color:#11703F;margin-right:4px}",
@@ -344,7 +338,26 @@
     ".kpb2p .pill{font-size:13px;font-weight:700;color:#fff;background:#23403B;border-radius:99px;padding:4px 10px}",
     ".kpb-sub.kp2-promise{font-size:19px !important;font-weight:800 !important;line-height:1.55 !important;color:#16181D !important;margin-top:10px !important}",
     ".kpb-sub.kp2-promise img{height:29px;width:auto;vertical-align:-8px;margin:0 -4px 0 -6px}",
-    "@media (min-width:1025px){.kp2b .s{padding:56px 28px}}"
+    ".kp2b .half{background:#C62F2F;color:#fff;border-radius:18px;padding:24px 18px 22px;text-align:center;box-shadow:0 10px 24px rgba(198,47,47,.28)}",
+    ".kp2b .half .h1{font-size:20px;font-weight:800;line-height:1.3}",
+    ".kp2b .half .h2{display:flex;align-items:center;justify-content:center;gap:10px;font-size:56px;font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-top:4px !important}",
+    ".kp2b .half .h2>span{font-size:22px;font-weight:900;color:#C62F2F;background:#FFE14D;border-radius:99px;padding:4px 12px;letter-spacing:0}",
+    ".kp2b .half .h3{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:10px !important}",
+    ".kp2b .half .h3 s{font-size:17px;color:#F6CFCF}",
+    ".kp2b .half .h3 b{font-size:30px;font-weight:900;color:#FFE14D;letter-spacing:-.02em}",
+    ".kp2b .half .h4{font-size:16px;font-weight:700;color:#FFF3F3;margin-top:10px !important}",
+    ".kp2b .kp2-rvw review-photo-widget{display:block;min-height:120px}",
+    ".kp2-bar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #E6DFD2;box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s ease;word-break:keep-all}",
+    "html.kp2-bar-on .kp2-bar{transform:none}",
+    ".kp2-bar .l{flex:1;min-width:0;line-height:1.25}",
+    ".kp2-bar .l p{margin:0;font-size:13px;font-weight:800;color:#C62F2F}",
+    ".kp2-bar .l div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}",
+    ".kp2-bar .l s{font-size:13px;color:#6B7471}",
+    ".kp2-bar .l b{font-size:21px;font-weight:900;color:#16181D;letter-spacing:-.02em}",
+    ".kp2-bar .l em{font-style:normal;font-size:15px;font-weight:900;color:#C62F2F}",
+    ".kp2-bar button{flex:none;height:52px;padding:0 26px;border:0;border-radius:12px;background:#23403B;color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}",
+    "html.kp2-bar-on.kpdp-on #optionG.active{visibility:hidden !important}",
+    "@media (min-width:1025px){.kp2b .s{padding:56px 28px}.kp2-bar{left:50%;right:auto;width:560px;margin-left:-280px;border:1px solid #E6DFD2;border-bottom:0;border-radius:14px 14px 0 0}}"
   ].join('\n');
 
   function el(tag, cls, html) {
@@ -680,12 +693,32 @@
 
   // ===== v2 (12/24) =====
   function parsed(sel) { return document.readyState !== 'loading' || !!document.querySelector(sel); }
-  var BODY = "<div class=\"kp2b\">\n<section class=\"s s02\">\n  <p class=\"lead\">주물러도, 두드려도<br>다음 날이면 그대로였죠?</p>\n  <h2>키네펜은 대자마자<br>근육이 들썩여요</h2>\n  <div class=\"media sq\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@neck_twitch.jpg\" data-src=\"@@B@@neck_twitch.mp4\"></video><span class=\"cap\">구독자 20만 1분도수 시연</span></div>\n  <img class=\"hl\" src=\"@@B@@hl_big.gif\" alt=\"딱 1분\" width=\"119\" height=\"52\">\n  <h3>돌덩이 같던 어깨가<br>사르르 풀려요.</h3>\n  <ol class=\"steps\">\n    <li><b>1</b><p><strong>특허받은 기술</strong>로 전류를<br>뭉친 한 점에 집중시켜요</p></li>\n    <li><b>2</b><p>그래서 근육이<br><strong>강제로 들썩여요</strong></p></li>\n    <li><b>3</b><p>수축과 이완을 반복하면서<br><em>딱 1분</em>이면 <strong>꽉 뭉친 근육이 풀려요</strong></p></li>\n  </ol>\n  <div class=\"card patent\">\n    <p class=\"ct\">특허 2건으로 등록된 기술이에요</p>\n    <div class=\"g2\">\n      <div><img src=\"@@B@@patent1.jpg\" alt=\"특허증 제10-2980983호\" loading=\"lazy\"><p class=\"pn\">특허<br>제10-2980983호</p><p class=\"pt\">근육을 전기적으로<br>자극하는 전자 장치</p></div>\n      <div><img src=\"@@B@@patent2.jpg\" alt=\"특허증 제10-3020217호\" loading=\"lazy\"><p class=\"pn\">특허<br>제10-3020217호</p><p class=\"pt\">근육을 자극하는<br>전자 장치</p></div>\n    </div>\n  </div>\n</section>\n\n<section class=\"s s03\">\n  <h2>그날 뭉친 건,<br>그날 <em>딱 1분</em> 만에 끝내세요</h2>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_trainer.jpg\" data-src=\"@@B@@cut_trainer.mp4\"></video><div><h4>PT 끝나고 어깨에 <em>딱 1분</em></h4><p>돌덩이 같던 승모근이<br>그 자리에서 풀려요</p></div></div>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_arm.jpg\" data-src=\"@@B@@cut_arm.mp4\"></video><div><h4>운동 끝나고 팔에 <em>딱 1분</em></h4><p>다음 날 팔이<br>가볍게 올라가요</p></div></div>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_desk.jpg\" data-src=\"@@B@@cut_desk.mp4\"></video><div><h4>퇴근 전 목 뒤에 <em>딱 1분</em></h4><p>하루 종일 굳은 목이<br>사르르 녹아요</p></div></div>\n  <div class=\"quote\"><p>\"1분만 대고 있으면,<br>진짜 확 풀리실 거예요.\"</p><span>구독자 20만 1분도수, 키네펜 사용법 영상 중</span></div>\n  <p class=\"close\">어제 뭉친 게 오늘도 그대로라면,<br>속근육이 아직 안 풀린 거예요.<br><em>키네펜은 그 속근육을 정확히 짚어요.</em></p>\n</section>\n\n<section class=\"s s04 dark\">\n  <p class=\"ey\">2026 코엑스 웰니스 박람회</p>\n  <h2>웰니스 박람회가 아니라<br><em>키네펜 박람회</em>였어요</h2>\n  <p class=\"sub\">3일 내내 부스 앞이<br>줄 선 사람들로 꽉 찼어요.</p>\n  <img class=\"ph\" src=\"@@B@@expo_crowd.jpg\" alt=\"웰니스 박람회 키네펜 부스 앞에 몰린 사람들\" loading=\"lazy\">\n  <p class=\"big\">줄 서서 딱 1분 대 보고,<br><em>그 자리에서 사 갔어요.</em></p>\n  <img class=\"ph wide\" src=\"@@B@@expo_demo.jpg\" alt=\"부스에서 직접 대 보는 방문객\" loading=\"lazy\">\n  <p class=\"sub\">설명은 필요 없었어요.<br>대자마자 근육이 들썩이는 걸<br>몸으로 먼저 느꼈으니까요.</p>\n  <div class=\"ybox\"><p class=\"t1\">이제 줄 설 필요 없어요.</p><p class=\"t2\">박람회 현장가 @@P@@ 그대로,<br>집에서 매일 딱 1분.</p><button type=\"button\" class=\"cta dk\" data-act=\"buy\">현장가 그대로 구매하기</button></div>\n  <p class=\"note\">11/20~22 코엑스 C홀 키네펜 부스</p>\n</section>\n\n<section class=\"s s04r\">\n  <h2>써 본 사람들 후기</h2>\n  <div class=\"score\"><span class=\"n\">4.9</span><div><p class=\"st\">★★★★★</p><p class=\"c\">후기 <span class=\"kp2-cnt\">208</span>개</p></div></div>\n  <div class=\"g2 ph4\"><img src=\"@@B@@rv1.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv2.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv3.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv4.jpg\" alt=\"포토후기\" loading=\"lazy\"></div>\n  <div class=\"rv\"><p>\"작지만 강해요.<br>근육 풀어질 때 좋아요.<br>마사지 받는 기분\"</p><span><i>★★★★★</i> 네이버페이 구매자 / 11월</span></div>\n  <div class=\"rv\"><p>\"생각보다 펜 자체가 가벼워서<br>첫인상부터 맘에 들었습니다.<br>사용법이 직관적이고 어렵지 않아요.\"</p><span><i>★★★★★</i> 포토후기 구매자 / 추석 선물</span></div>\n  <button type=\"button\" class=\"cta ln\" data-act=\"reviews\">후기 전체 보기</button>\n  <button type=\"button\" class=\"cta dk\" data-act=\"buy\">반값 @@P@@으로 구매하기</button>\n</section>\n\n<section class=\"s s05\">\n  <p class=\"lead\">목, 어깨, 팔, 종아리, 발바닥.<br>뭉친 데는 어디든 돼요.</p>\n  <h2>핵심은<br><em>들썩 포인트</em>예요</h2>\n  <p class=\"body\">뭉친 곳에 대고 천천히 옮기다가<br>근육이 크게 \"들썩!\" 하는 자리.<br>거기서 <em>딱 1분</em>이면 끝나요.</p>\n  <div class=\"vcard\">\n    <a class=\"vmain\" href=\"https://www.youtube.com/watch?v=-X4K8rjORHs\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_neck.jpg\" data-src=\"@@B@@vid_neck.mp4\"></video><span class=\"play\">▶ 전체 영상 보기</span></a>\n    <p class=\"vy\">구독자 20만 1분도수</p>\n    <p class=\"vt\">목어깨 들썩 포인트, 이렇게 찾아요</p>\n    <div class=\"g3\">\n      <a href=\"https://www.youtube.com/watch?v=YUBtt9UpsAA\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_shoulder.jpg\" data-src=\"@@B@@vid_shoulder.mp4\"></video><span>어깨</span></a>\n      <a href=\"https://www.youtube.com/watch?v=VR3lX6SkVDc\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_elbow.jpg\" data-src=\"@@B@@vid_elbow.mp4\"></video><span>팔꿈치</span></a>\n      <a href=\"https://www.youtube.com/watch?v=DlwBCQCjT4U\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_knee.jpg\" data-src=\"@@B@@vid_knee.mp4\"></video><span>무릎, 종아리</span></a>\n    </div>\n  </div>\n  <div class=\"manual\"><img src=\"@@B@@manual_teaser.jpg\" alt=\"설명서 반응 포인트 맛보기\" loading=\"lazy\"><div class=\"ov\"><p class=\"o1\">부위별 반응 포인트 <em>31곳</em></p><p class=\"o2\">구매하면 설명서로 받아요</p></div></div>\n  <div class=\"card tip\"><p><strong>종아리는 알통이 아니라<br>무릎 뒤 오금이 포인트예요.</strong><br>처음이라 헷갈리면<br>영상 그대로 한 번만 따라 해 보세요.</p></div>\n</section>\n\n<section class=\"s s06\">\n  <h2>이렇게 쓰면<br>1분이면 끝나요</h2>\n  <div class=\"g2 use\">\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step1.jpg\" data-src=\"@@B@@step1.mp4\"></video><p class=\"u1\"><b>1</b>젤 바르기</p><p class=\"u2\">100원 크기로 짜서<br>뭉친 곳에 넓게</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step2.jpg\" data-src=\"@@B@@step2.mp4\"></video><p class=\"u1\"><b>2</b>전원 켜기</p><p class=\"u2\">전원 버튼<br>3초 꾹</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step3.jpg\" data-src=\"@@B@@step3.mp4\"></video><p class=\"u1\"><b>3</b>강도 맞추기</p><p class=\"u2\">1단계부터<br>부위마다 다르게</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step4.jpg\" data-src=\"@@B@@step4.mp4\"></video><p class=\"u1\"><b>4</b>대고 1분</p><p class=\"u2\">들썩이는 동안<br>그대로</p></div>\n  </div>\n  <div class=\"card lv\">\n    <p class=\"ct\">부위별 강도</p>\n    <div class=\"r neck\"><span>목</span><span>꼭 1단계부터 테스트</span></div>\n    <div class=\"r\"><span>어깨, 등, 허리</span><span>약하게 오면<br>한 단계씩 올리기</span></div>\n    <div class=\"r\"><span>팔, 다리</span><span>들썩일 때까지<br>한 단계씩</span></div>\n  </div>\n  <p class=\"card gel\">전용 부스터젤은 기본 구성에 들어 있어요.</p>\n</section>\n\n<section class=\"s s07\">\n  <h2>마사지건은 겉을 두드리고,<br><em>키네펜은 속근육을<br>쥐어짜요</em></h2>\n  <div class=\"vs\">\n    <div class=\"gun\"><p>마사지건</p><img src=\"@@B@@cmp_gun.jpg\" alt=\"마사지건\" loading=\"lazy\"><p class=\"d\">겉 근육을<br>두드려요</p></div>\n    <div class=\"pen\"><span class=\"bd\">특허 2건</span><p>키네펜</p><img src=\"@@B@@pen_clean.jpg\" alt=\"키네펜 전체 모습\" loading=\"lazy\"><p class=\"d\">속근육을 쥐어짜내어<br>깊숙하게 풀어요</p></div>\n  </div>\n  <img class=\"depth\" src=\"@@B@@depth.gif\" alt=\"마사지건은 겉에서 흩어지고 키네펜은 속근육까지\" loading=\"lazy\">\n  <div class=\"tb\">\n    <div class=\"r h\"><span></span><span>마사지건</span><span>키네펜</span></div>\n    <div class=\"r\"><span>어디까지</span><span>겉 근육</span><span>속근육까지 쥐어짜듯</span></div>\n    <div class=\"r\"><span>어떻게</span><span>밖에서 두드림</span><span>근육이 스스로 들썩</span></div>\n    <div class=\"r\"><span>들고 다니기</span><span>무거운 본체</span><span>62g 펜 하나</span></div>\n  </div>\n  <div class=\"pc\"><div class=\"a\"><p>마사지샵<br>60분 1회</p><b>6~7만 원</b></div><div class=\"b\"><p>키네펜, 매일 딱 1분</p><b>반값 @@P@@</b></div></div>\n  <p class=\"pl\">마사지샵 3번 값도 안 되는 가격으로,<br><em>매일 딱 1분</em> 내 손으로 풀어요.</p>\n  <button type=\"button\" class=\"cta rd\" data-act=\"buy\">마사지건 대신 키네펜, 반값에 구매하기</button>\n</section>\n\n<section class=\"s s08\">\n  <h2>느낌이 다른<br>4가지 모드</h2>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m e\">모드 1</span><span class=\"bg e\">EMS 근육 수축, 이완</span></p><p class=\"snd\">탕 탕 탕 탕</p><img src=\"@@B@@wave1.gif\" alt=\"모드 1 파형\" loading=\"lazy\"><p class=\"ds\">한 번씩 크게 쥐었다 놓아요</p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m e\">모드 2</span><span class=\"bg e\">EMS 근육 수축, 이완</span></p><p class=\"snd\">주르륵 주르륵</p><img src=\"@@B@@wave2.gif\" alt=\"모드 2 파형\" loading=\"lazy\"><p class=\"ds\">점점 세게 쥐었다 쭉 풀어요</p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m\">모드 3</span><span class=\"bg\">KINE-PULSE 독자 개발</span></p><p class=\"snd\">지잉 지잉</p><img src=\"@@B@@wave3.gif\" alt=\"모드 3 파형\" loading=\"lazy\"><p class=\"ds\">짧게 끊어서 찌릿하게,<br><strong>KINE-PULSE가 신경까지 자극해요</strong></p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m\">모드 4</span><span class=\"bg\">KINE-PULSE 독자 개발</span></p><p class=\"snd\">지이이이이잉<br>지이이이이잉</p><img src=\"@@B@@wave4.gif\" alt=\"모드 4 파형\" loading=\"lazy\"><p class=\"ds\">길게 울리다 잠깐 끊기며,<br><strong>KINE-PULSE가 신경까지 자극해요</strong></p></div>\n  <p class=\"nt\">모든 모드 강도 1~15단계<br>부위별 강도는 사용법 표 참고</p>\n</section>\n\n<section class=\"s s09\">\n  <h2>사기 전에<br>많이 물어봐요</h2>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 따끔하지 않아요?</p><p class=\"a1\">찌릿한 정도예요.</p><p class=\"a\">젤을 넉넉히 바르고<br>두 팁을 같이 붙이면 돼요.</p><p class=\"a\">따끔하면 대부분 젤이 부족하거나<br>팁 하나가 떠 있는 거예요.</p><p class=\"a k\">목은 꼭 1단계부터 테스트해 보세요.</p></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 누가 쓰면 안 돼요?</p><p class=\"a1\">이런 분은 쓰지 마세요.</p><div class=\"li\"><i>✕</i><span>심장박동기처럼 몸속에 기기를 넣은 분</span></div><div class=\"li\"><i>✕</i><span>임산부, 영유아</span></div><div class=\"li\"><i>✕</i><span>심장이나 혈관 질환이 있는 분</span></div><p class=\"a k\" style=\"margin-top:6px\">이런 곳엔 대지 마세요.</p><div class=\"chips rd\"><span>왼쪽 가슴</span><span>목 앞쪽</span><span>눈 주변</span><span>상처 난 곳</span></div></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 젤 꼭 있어야 해요?</p><p class=\"a1\">네, 꼭 발라 주세요.</p><p class=\"a\">마른 피부는 전기가 잘 안 통해서<br>따갑기만 해요.</p><p class=\"a\">전용 부스터젤이<br>기본 구성에 들어 있어요.</p><p class=\"a\">오일, 바세린은 전기를 막아서 안 돼요.</p></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 언제 받아요?</p><p class=\"a1\">오늘 16시까지 주문하면<br>오늘 출발해요.</p><p class=\"a\">보통 다음 날 받아요.<br>배송비는 무료예요.</p></div>\n</section>\n\n<section class=\"s s10\">\n  <div class=\"spec\">\n    <img src=\"@@B0@@spec_pen_v2.jpg\" alt=\"키네펜 제품 사진\" loading=\"lazy\">\n    <h2>제품 사양</h2>\n    <div class=\"r\"><span>크기</span><b>3 x 3 x 18 cm</b></div>\n    <div class=\"r\"><span>무게</span><b>62 g</b></div>\n    <div class=\"r\"><span>모드 / 강도</span><b>4가지 / 15단계</b></div>\n    <div class=\"r\"><span>팁</span><b>SUS316L 스테인리스, 2갈래</b></div>\n    <div class=\"r\"><span>충전</span><b>USB-C, 30분 급속</b></div>\n    <div class=\"r\"><span>사용 시간</span><b>완충 시 약 6~10시간</b></div>\n    <div class=\"r\"><span>구성품</span><b>본체, 충전 케이블,<br><em>부스터젤, 파우치</em>, 설명서</b></div>\n  </div>\n  <div class=\"offer\">\n    <p class=\"o1\">이 광고에서만<br>반값이에요</p>\n    <p class=\"o2\"><s>@@O@@</s> <em>@@R@@</em> <b>@@P@@</b></p>\n    <p class=\"o3\">닫히기 전에 아래 버튼 눌러 보세요.</p>\n    <div class=\"safe\"><p><i>✓</i> 무료배송</p><p><i>✓</i> 오늘 16시 전 주문하면 오늘 출발</p><p><i>✓</i> 정품등록 시 1년 무상 A/S</p></div>\n    <button type=\"button\" class=\"cta dk\" data-act=\"buy\">구매하기</button>\n    <button type=\"button\" class=\"cta np\" data-act=\"npay\"><span>N</span>네이버페이로 구매</button>\n  </div>\n</section>\n</div>";
+  var BODY = "<div class=\"kp2b\">\n<section class=\"s s02\">\n  <p class=\"lead\">주물러도, 두드려도<br>다음 날이면 그대로였죠?</p>\n  <h2>키네펜은 대자마자<br>근육이 들썩여요</h2>\n  <div class=\"media sq\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@neck_twitch.jpg\" data-src=\"@@B@@neck_twitch.mp4\"></video><span class=\"cap\">구독자 20만 1분도수 시연</span></div>\n  <img class=\"hl\" src=\"@@B@@hl_big.gif\" alt=\"딱 1분\" width=\"119\" height=\"52\">\n  <h3>돌덩이 같던 어깨가<br>사르르 풀려요.</h3>\n  <ol class=\"steps\">\n    <li><b>1</b><p><strong>특허받은 기술</strong>로 전류를<br>뭉친 한 점에 집중시켜요</p></li>\n    <li><b>2</b><p>그래서 근육이<br><strong>강제로 들썩여요</strong></p></li>\n    <li><b>3</b><p>수축과 이완을 반복하면서<br><em>딱 1분</em>이면 <strong>꽉 뭉친 근육이 풀려요</strong></p></li>\n  </ol>\n  <div class=\"card patent\">\n    <p class=\"ct\">특허 2건으로 등록된 기술이에요</p>\n    <div class=\"g2\">\n      <div><img src=\"@@B@@patent1.jpg\" alt=\"특허증 제10-2980983호\" loading=\"lazy\"><p class=\"pn\">특허<br>제10-2980983호</p><p class=\"pt\">근육을 전기적으로<br>자극하는 전자 장치</p></div>\n      <div><img src=\"@@B@@patent2.jpg\" alt=\"특허증 제10-3020217호\" loading=\"lazy\"><p class=\"pn\">특허<br>제10-3020217호</p><p class=\"pt\">근육을 자극하는<br>전자 장치</p></div>\n    </div>\n  </div>\n</section>\n\n<section class=\"s s03\">\n  <h2>그날 뭉친 건,<br>그날 <em>딱 1분</em> 만에 끝내세요</h2>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_trainer.jpg\" data-src=\"@@B@@cut_trainer.mp4\"></video><div><h4>PT 끝나고 어깨에 <em>딱 1분</em></h4><p>돌덩이 같던 승모근이<br>그 자리에서 풀려요</p></div></div>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_arm.jpg\" data-src=\"@@B@@cut_arm.mp4\"></video><div><h4>운동 끝나고 팔에 <em>딱 1분</em></h4><p>다음 날 팔이<br>가볍게 올라가요</p></div></div>\n  <div class=\"cut\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@cut_desk.jpg\" data-src=\"@@B@@cut_desk.mp4\"></video><div><h4>퇴근 전 목 뒤에 <em>딱 1분</em></h4><p>하루 종일 굳은 목이<br>사르르 녹아요</p></div></div>\n  <div class=\"quote\"><p>\"1분만 대고 있으면,<br>진짜 확 풀리실 거예요.\"</p><span>구독자 20만 1분도수, 키네펜 사용법 영상 중</span></div>\n  <p class=\"close\">어제 뭉친 게 오늘도 그대로라면,<br>속근육이 아직 안 풀린 거예요.<br><em>키네펜은 그 속근육을 정확히 짚어요.</em></p>\n</section>\n\n<section class=\"s s04 dark\">\n  <p class=\"ey\">2026 코엑스 웰니스 박람회</p>\n  <h2>웰니스 박람회가 아니라<br><em>키네펜 박람회</em>였어요</h2>\n  <p class=\"sub\">3일 내내 부스 앞이<br>줄 선 사람들로 꽉 찼어요.</p>\n  <img class=\"ph\" src=\"@@B@@expo_crowd.jpg\" alt=\"웰니스 박람회 키네펜 부스 앞에 몰린 사람들\" loading=\"lazy\">\n  <p class=\"big\">줄 서서 딱 1분 대 보고,<br><em>그 자리에서 사 갔어요.</em></p>\n  <img class=\"ph wide\" src=\"@@B@@expo_demo.jpg\" alt=\"부스에서 직접 대 보는 방문객\" loading=\"lazy\">\n  <p class=\"sub\">설명은 필요 없었어요.<br>대자마자 근육이 들썩이는 걸<br>몸으로 먼저 느꼈으니까요.</p>\n  <div class=\"ybox\"><p class=\"t1\">이제 줄 설 필요 없어요.</p><p class=\"t2\">박람회 현장가 @@P@@ 그대로,<br>집에서 매일 딱 1분.</p><button type=\"button\" class=\"cta dk\" data-act=\"buy\">현장가 그대로 구매하기</button></div>\n  <p class=\"note\">11/20~22 코엑스 C홀 키네펜 부스</p>\n</section>\n\n<section class=\"s s04r\">\n  <h2>써 본 사람들 후기</h2>\n  <div class=\"score\"><span class=\"n\">4.9</span><div><p class=\"st\">★★★★★</p><p class=\"c\">후기 <span class=\"kp2-cnt\">208</span>개</p></div></div>\n  <div class=\"kp2-rvw\"><div class=\"kp2-rvfb\">\n  <div class=\"g2 ph4\"><img src=\"@@B@@rv1.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv2.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv3.jpg\" alt=\"포토후기\" loading=\"lazy\"><img src=\"@@B@@rv4.jpg\" alt=\"포토후기\" loading=\"lazy\"></div>\n  <div class=\"rv\"><p>\"작지만 강해요.<br>근육 풀어질 때 좋아요.<br>마사지 받는 기분\"</p><span><i>★★★★★</i> 네이버페이 구매자 / 11월</span></div>\n  <div class=\"rv\"><p>\"생각보다 펜 자체가 가벼워서<br>첫인상부터 맘에 들었습니다.<br>사용법이 직관적이고 어렵지 않아요.\"</p><span><i>★★★★★</i> 포토후기 구매자 / 추석 선물</span></div>\n  </div></div>\n  <button type=\"button\" class=\"cta ln\" data-act=\"reviews\">후기 전체 보기</button>\n  <button type=\"button\" class=\"cta dk\" data-act=\"buy\">반값 @@P@@으로 구매하기</button>\n</section>\n\n<section class=\"s s05\">\n  <p class=\"lead\">목, 어깨, 팔, 종아리, 발바닥.<br>뭉친 데는 어디든 돼요.</p>\n  <h2>핵심은<br><em>들썩 포인트</em>예요</h2>\n  <p class=\"body\">뭉친 곳에 대고 천천히 옮기다가<br>근육이 크게 \"들썩!\" 하는 자리.<br>거기서 <em>딱 1분</em>이면 끝나요.</p>\n  <div class=\"vcard\">\n    <a class=\"vmain\" href=\"https://www.youtube.com/watch?v=-X4K8rjORHs\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_neck.jpg\" data-src=\"@@B@@vid_neck.mp4\"></video><span class=\"play\">▶ 전체 영상 보기</span></a>\n    <p class=\"vy\">구독자 20만 1분도수</p>\n    <p class=\"vt\">목어깨 들썩 포인트, 이렇게 찾아요</p>\n    <div class=\"g3\">\n      <a href=\"https://www.youtube.com/watch?v=YUBtt9UpsAA\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_shoulder.jpg\" data-src=\"@@B@@vid_shoulder.mp4\"></video><span>어깨</span></a>\n      <a href=\"https://www.youtube.com/watch?v=VR3lX6SkVDc\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_elbow.jpg\" data-src=\"@@B@@vid_elbow.mp4\"></video><span>팔꿈치</span></a>\n      <a href=\"https://www.youtube.com/watch?v=DlwBCQCjT4U\" target=\"_blank\" rel=\"noopener\"><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@vid_knee.jpg\" data-src=\"@@B@@vid_knee.mp4\"></video><span>무릎, 종아리</span></a>\n    </div>\n  </div>\n  <div class=\"manual\"><img src=\"@@B@@manual_teaser.jpg\" alt=\"설명서 반응 포인트 맛보기\" loading=\"lazy\"><div class=\"ov\"><p class=\"o1\">부위별 반응 포인트 <em>31곳</em></p><p class=\"o2\">구매하면 설명서로 받아요</p></div></div>\n  <div class=\"card tip\"><p><strong>종아리는 알통이 아니라<br>무릎 뒤 오금이 포인트예요.</strong><br>처음이라 헷갈리면<br>영상 그대로 한 번만 따라 해 보세요.</p></div>\n</section>\n\n<section class=\"s s06\">\n  <h2>이렇게 쓰면<br>1분이면 끝나요</h2>\n  <div class=\"g2 use\">\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step1.jpg\" data-src=\"@@B@@step1.mp4\"></video><p class=\"u1\"><b>1</b>젤 바르기</p><p class=\"u2\">100원 크기로 짜서<br>뭉친 곳에 넓게</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step2.jpg\" data-src=\"@@B@@step2.mp4\"></video><p class=\"u1\"><b>2</b>전원 켜기</p><p class=\"u2\">전원 버튼<br>3초 꾹</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step3.jpg\" data-src=\"@@B@@step3.mp4\"></video><p class=\"u1\"><b>3</b>강도 맞추기</p><p class=\"u2\">1단계부터<br>부위마다 다르게</p></div>\n    <div><video class=\"kv\" muted loop playsinline preload=\"none\" poster=\"@@B@@step4.jpg\" data-src=\"@@B@@step4.mp4\"></video><p class=\"u1\"><b>4</b>대고 1분</p><p class=\"u2\">들썩이는 동안<br>그대로</p></div>\n  </div>\n  <div class=\"card lv\">\n    <p class=\"ct\">부위별 강도</p>\n    <div class=\"r neck\"><span>목</span><span>꼭 1단계부터 테스트</span></div>\n    <div class=\"r\"><span>어깨, 등, 허리</span><span>약하게 오면<br>한 단계씩 올리기</span></div>\n    <div class=\"r\"><span>팔, 다리</span><span>들썩일 때까지<br>한 단계씩</span></div>\n  </div>\n  <p class=\"card gel\">전용 부스터젤은 기본 구성에 들어 있어요.</p>\n</section>\n\n<section class=\"s s07\">\n  <h2>마사지건은 겉을 두드리고,<br><em>키네펜은 속근육을<br>쥐어짜요</em></h2>\n  <div class=\"vs\">\n    <div class=\"gun\"><p>마사지건</p><img src=\"@@B@@cmp_gun.jpg\" alt=\"마사지건\" loading=\"lazy\"><p class=\"d\">겉 근육을<br>두드려요</p></div>\n    <div class=\"pen\"><span class=\"bd\">특허 2건</span><p>키네펜</p><img src=\"@@B@@pen_clean.jpg\" alt=\"키네펜 전체 모습\" loading=\"lazy\"><p class=\"d\">속근육을 쥐어짜내어<br>깊숙하게 풀어요</p></div>\n  </div>\n  <img class=\"depth\" src=\"@@B@@depth.gif\" alt=\"마사지건은 겉에서 흩어지고 키네펜은 속근육까지\" loading=\"lazy\">\n  <div class=\"tb\">\n    <div class=\"r h\"><span></span><span>마사지건</span><span>키네펜</span></div>\n    <div class=\"r\"><span>어디까지</span><span>겉 근육</span><span>속근육까지 쥐어짜듯</span></div>\n    <div class=\"r\"><span>어떻게</span><span>밖에서 두드림</span><span>근육이 스스로 들썩</span></div>\n    <div class=\"r\"><span>들고 다니기</span><span>무거운 본체</span><span>62g 펜 하나</span></div>\n  </div>\n  <div class=\"pc\"><div class=\"a\"><p>마사지샵<br>60분 1회</p><b>6~7만 원</b></div><div class=\"b\"><p>키네펜, 매일 딱 1분</p><b>반값 @@P@@</b></div></div>\n  <p class=\"pl\">마사지샵 3번 값도 안 되는 가격으로,<br><em>매일 딱 1분</em> 내 손으로 풀어요.</p>\n  <button type=\"button\" class=\"cta rd\" data-act=\"buy\">마사지건 대신 키네펜, 반값에 구매하기</button>\n</section>\n\n<section class=\"s s08\">\n  <h2>느낌이 다른<br>4가지 모드</h2>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m e\">모드 1</span><span class=\"bg e\">EMS 근육 수축, 이완</span></p><p class=\"snd\">탕 탕 탕 탕</p><img src=\"@@B@@wave1.gif\" alt=\"모드 1 파형\" loading=\"lazy\"><p class=\"ds\">한 번씩 크게 쥐었다 놓아요</p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m e\">모드 2</span><span class=\"bg e\">EMS 근육 수축, 이완</span></p><p class=\"snd\">주르륵 주르륵</p><img src=\"@@B@@wave2.gif\" alt=\"모드 2 파형\" loading=\"lazy\"><p class=\"ds\">점점 세게 쥐었다 쭉 풀어요</p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m\">모드 3</span><span class=\"bg\">KINE-PULSE 독자 개발</span></p><p class=\"snd\">지잉 지잉</p><img src=\"@@B@@wave3.gif\" alt=\"모드 3 파형\" loading=\"lazy\"><p class=\"ds\">짧게 끊어서 찌릿하게,<br><strong>KINE-PULSE가 신경까지 자극해요</strong></p></div>\n  <div class=\"md\"><p class=\"mh\"><span class=\"m\">모드 4</span><span class=\"bg\">KINE-PULSE 독자 개발</span></p><p class=\"snd\">지이이이이잉<br>지이이이이잉</p><img src=\"@@B@@wave4.gif\" alt=\"모드 4 파형\" loading=\"lazy\"><p class=\"ds\">길게 울리다 잠깐 끊기며,<br><strong>KINE-PULSE가 신경까지 자극해요</strong></p></div>\n  <p class=\"nt\">모든 모드 강도 1~15단계<br>부위별 강도는 사용법 표 참고</p>\n</section>\n\n<section class=\"s s09\">\n  <h2>사기 전에<br>많이 물어봐요</h2>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 따끔하지 않아요?</p><p class=\"a1\">찌릿한 정도예요.</p><p class=\"a\">젤을 넉넉히 바르고<br>두 팁을 같이 붙이면 돼요.</p><p class=\"a\">따끔하면 대부분 젤이 부족하거나<br>팁 하나가 떠 있는 거예요.</p><p class=\"a k\">목은 꼭 1단계부터 테스트해 보세요.</p></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 누가 쓰면 안 돼요?</p><p class=\"a1\">이런 분은 쓰지 마세요.</p><div class=\"li\"><i>✕</i><span>심장박동기처럼 몸속에 기기를 넣은 분</span></div><div class=\"li\"><i>✕</i><span>임산부, 영유아</span></div><div class=\"li\"><i>✕</i><span>심장이나 혈관 질환이 있는 분</span></div><p class=\"a k\" style=\"margin-top:6px\">이런 곳엔 대지 마세요.</p><div class=\"chips rd\"><span>왼쪽 가슴</span><span>목 앞쪽</span><span>눈 주변</span><span>상처 난 곳</span></div></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 젤 꼭 있어야 해요?</p><p class=\"a1\">네, 꼭 발라 주세요.</p><p class=\"a\">마른 피부는 전기가 잘 안 통해서<br>따갑기만 해요.</p><p class=\"a\">전용 부스터젤이<br>기본 구성에 들어 있어요.</p><p class=\"a\">오일, 바세린은 전기를 막아서 안 돼요.</p></div>\n  <div class=\"qa\"><p class=\"q\"><span>Q.</span> 언제 받아요?</p><p class=\"a1\">오늘 16시까지 주문하면<br>오늘 출발해요.</p><p class=\"a\">보통 다음 날 받아요.<br>배송비는 무료예요.</p></div>\n</section>\n\n<section class=\"s s10\">\n  <div class=\"spec\">\n    <img src=\"@@B0@@spec_pen_v2.jpg\" alt=\"키네펜 제품 사진\" loading=\"lazy\">\n    <h2>제품 사양</h2>\n    <div class=\"r\"><span>크기</span><b>3 x 3 x 18 cm</b></div>\n    <div class=\"r\"><span>무게</span><b>62 g</b></div>\n    <div class=\"r\"><span>모드 / 강도</span><b>4가지 / 15단계</b></div>\n    <div class=\"r\"><span>팁</span><b>SUS316L 스테인리스, 2갈래</b></div>\n    <div class=\"r\"><span>충전</span><b>USB-C, 30분 급속</b></div>\n    <div class=\"r\"><span>사용 시간</span><b>완충 시 약 6~10시간</b></div>\n    <div class=\"r\"><span>구성품</span><b>본체, 충전 케이블,<br><em>부스터젤, 파우치</em>, 설명서</b></div>\n  </div>\n  <div class=\"offer\">\n    <div class=\"half\">\n      <p class=\"h1\">이 광고에서만</p>\n      <p class=\"h2\">반값<span>@@R@@</span></p>\n      <p class=\"h3\"><s>@@O@@</s><b>@@P@@</b></p>\n      <p class=\"h4\">닫히기 전에 아래 버튼 눌러 보세요.</p>\n    </div>\n    <div class=\"safe\"><p><i>✓</i> 무료배송</p><p><i>✓</i> 오늘 16시 전 주문하면 오늘 출발</p><p><i>✓</i> 정품등록 시 1년 무상 A/S</p></div>\n    <button type=\"button\" class=\"cta dk\" data-act=\"buy\">구매하기</button>\n    <button type=\"button\" class=\"cta np\" data-act=\"npay\"><span>N</span>네이버페이로 구매</button>\n  </div>\n</section>\n</div>";
   function txt(sel) { var e = document.querySelector(sel); return e ? e.textContent.replace(/\s*\(무료배송\)/, '').replace(/\s+/g, ' ').trim() : ''; }
+  // 주의(12/24): Head에서 일찍 실행되면 가격 칸이 아직 카페24 자리표시({#product_price})라 그대로 읽으면 안 됨 → 숫자일 때만 쓰고, 아니면 기본값으로 그렸다가 fillPrices가 진짜 값으로 바꿈
+  function ok(v) { return !!v && /\d/.test(v) && v.indexOf('{') < 0; }
   function prices() {
-    return { P: txt('.xans-product-detail .prod_price .product_price_css') || '159,000원',
-             O: txt('.xans-product-detail .prod_price .product_custom_css') || '316,000원',
-             R: txt('.xans-product-detail .prod_price .discount_rate') || '50%' };
+    var P = txt('.xans-product-detail .prod_price .product_price_css'), O = txt('.xans-product-detail .prod_price .product_custom_css'), R = txt('.xans-product-detail .prod_price .discount_rate');
+    return { P: ok(P) ? P : '159,000원', O: ok(O) ? O : '316,000원', R: ok(R) ? R : '50%', real: ok(P) && ok(O) && ok(R) };
+  }
+  function pspan(k, v) { return '<span class="kp2-' + k + '">' + esc(v) + '</span>'; }
+  function fillPrices() {
+    var x = prices();
+    if (!x.real) return false;
+    [['p', x.P], ['o', x.O], ['r', x.R]].forEach(function (kv) {
+      [].forEach.call(document.querySelectorAll('.kp2-' + kv[0]), function (e) { if (e.textContent !== kv[1]) e.textContent = kv[1]; });
+    });
+    return true;
+  }
+  // 구매: 카페24 구매 함수를 직접 호출(모바일에서 스킨 고정바가 켜진 상태면 버튼 클릭이 '옵션 펼치기'로 바뀌어 결제로 안 넘어감 — 12/24 테스트로 확인)
+  function doBuy() {
+    var btn = document.querySelector('.xans-product-detail .productAction a.action-buy, .xans-product-detail .productAction button.action-buy') || document.querySelector('.action-buy');
+    if (!btn) return;
+    var m = /product_submit\(\s*(\d+)\s*,\s*'([^']+)'/.exec(btn.getAttribute('data-action') || '');
+    if (typeof window.product_submit === 'function') {
+      try { window.product_submit(m ? +m[1] : 1, m ? m[2] : '/exec/front/order/basket/', btn); return; } catch (e) {}
+    }
+    btn.click();
   }
   // 가격 = 정가 취소선 / 할인율 + 판매가 + "이 광고 전용" (원래 숨겨 둔 반값 표시를 다시 보여줌)
   function buildPrice2() {
@@ -694,7 +727,7 @@
     if (pp.nextElementSibling && pp.nextElementSibling.classList.contains('kpb2p')) return true;
     var x = prices();
     pp.classList.add('kpdp-hide');
-    var b = el('div', 'kpb2p', '<s>' + esc(x.O) + '</s><div class="r"><b class="rt">' + esc(x.R) + '</b><b class="pr">' + esc(x.P) + '</b><span class="pill">이 광고 전용</span></div>');
+    var b = el('div', 'kpb2p', '<s>' + pspan('o', x.O) + '</s><div class="r"><b class="rt">' + pspan('r', x.R) + '</b><b class="pr">' + pspan('p', x.P) + '</b><span class="pill">이 광고 전용</span></div>');
     pp.parentNode.insertBefore(b, pp.nextSibling);
     return true;
   }
@@ -750,14 +783,13 @@
       if (!b) return;
       var a = b.getAttribute('data-act');
       if (a === 'buy') {
-        var btn = document.querySelector('.xans-product-detail .productAction a.action-buy, .xans-product-detail .productAction button.action-buy') || document.querySelector('.action-buy');
-        if (btn) btn.click();
+        doBuy();
       } else if (a === 'npay') {
         var nb = document.querySelector('#NaverChk_Button a.npay_btn_pay') || document.querySelector('#NaverChk_Button a[id^="NPAY_BUY_LINK"]');
         if (nb) nb.click();
         else { var n = document.querySelector('#optionG .naver-kakao-pay'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       } else if (a === 'reviews') {
-        var r = document.getElementById('kmReviewBelow') || document.getElementById('prdReview');
+        var r = document.querySelector('#kmReviewBelow review-board-widget') || document.getElementById('kmReviewBelow') || document.getElementById('prdReview');
         if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
@@ -774,12 +806,48 @@
     var cont = det.querySelector('.cont');
     if (!cont) return false;
     var x = prices();
-    var html = BODY.replace(/@@P@@/g, esc(x.P)).replace(/@@O@@/g, esc(x.O)).replace(/@@R@@/g, esc(x.R)).replace(/@@B0@@/g, BASE).replace(/@@B@@/g, BASE + 'v2/');
+    var html = BODY.replace(/@@P@@/g, pspan('p', x.P)).replace(/@@O@@/g, pspan('o', x.O)).replace(/@@R@@/g, pspan('r', x.R)).replace(/@@B0@@/g, BASE).replace(/@@B@@/g, BASE + 'v2/');
     var w = document.createElement('div'); w.innerHTML = html;
     var body = w.firstElementChild;
     cont.classList.add('kp2-old');
     cont.parentNode.insertBefore(body, cont);
     lazyVideos(body); bindBody(body);
+    return true;
+  }
+
+  // 후기: 알파리뷰 실제 포토 위젯을 본문 '써 본 사람들 후기' 자리로 옮김(12/24 태훈). 위젯이 그려지기 전까지는 정적 사진/후기 2개가 자리를 지킴
+  function moveReviews() {
+    var slot = document.querySelector('.kp2b .kp2-rvw');
+    if (!slot) return false;
+    var w = slot.querySelector('review-photo-widget');
+    if (!w) {
+      w = document.querySelector('#kmReviewBelow review-photo-widget');
+      if (!w) return document.readyState === 'complete' && ++moveReviews.n > 80;
+      slot.appendChild(w);
+      // 위젯은 화면에 들어올 때 그려질 수 있음 → 높이가 생기는 순간 정적 대체물을 숨김(그 전엔 대체물이 자리를 지킴)
+      var fb = slot.querySelector('.kp2-rvfb');
+      var done = function () { if (w.getBoundingClientRect().height > 80 && fb) { fb.style.display = 'none'; return true; } return false; };
+      if (!done() && 'ResizeObserver' in window) { var ro = new ResizeObserver(function () { if (done()) ro.disconnect(); }); ro.observe(w); }
+    }
+    return true;
+  }
+  moveReviews.n = 0;
+  // 하단 고정 구매바: 위쪽 가격이 화면 밖으로 나가면 "이 광고에서만 반값 + 159,000원 + 구매하기"가 계속 떠 있음(12/24 태훈). 모바일 스킨 고정바는 이게 뜰 때만 숨김
+  function buildBar() {
+    if (document.querySelector('.kp2-bar')) return true;
+    if (!document.body || !document.querySelector('.kpb2p')) return false;
+    var x = prices();
+    var bar = el('div', 'kp2-bar', '<div class="l"><p>이 광고에서만 반값</p><div><s>' + pspan('o', x.O) + '</s><em>' + pspan('r', x.R) + '</em><b>' + pspan('p', x.P) + '</b></div></div><button type="button">구매하기</button>');
+    bar.querySelector('button').addEventListener('click', doBuy);
+    document.body.appendChild(bar);
+    var top = document.querySelector('.kpb2p'), busy = false;
+    function upd() {
+      busy = false;
+      var r = top.getBoundingClientRect();
+      document.documentElement.classList.toggle('kp2-bar-on', r.bottom < 0);
+    }
+    window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
     return true;
   }
 
@@ -797,11 +865,15 @@
     var o = parsed('#totalProducts') && fixOpt2();
     var d = parsed('#prdInfo') && moveKakao();
     var g = parsed('#prdReview') && layoutPC();
+    var r = p && moveReviews();
+    var t = c && buildBar();
+    var f = fillPrices();
     if (a && b && c && p) document.documentElement.classList.remove('kpdp-pre');
-    return a && b && c && d && g && o && p;
+    return a && b && c && d && g && o && p && r && t && f;
   }
 
   var tries = 0;
   (function loop() { if (!run() && ++tries < 120) setTimeout(loop, 150); else document.documentElement.classList.remove('kpdp-pre'); })();
   document.addEventListener('DOMContentLoaded', function () { try { run(); } catch (e) {} });
+  window.addEventListener('load', function () { [0, 1500, 4000, 8000].forEach(function (ms) { setTimeout(function () { try { fillPrices(); } catch (e) {} }, ms); }); });
 })();
