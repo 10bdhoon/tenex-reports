@@ -469,3 +469,48 @@
     [1500, 3000, 6000].forEach(function (ms) { setTimeout(check, ms); });
   } catch (e) {}
 })();
+(function () {
+  // ── 결제 흐름 줄이기 (2026-12-24 태훈 확정 개선안 4번, 카리나) ─────────────────
+  //  ① 로그인 화면(주문 중 들어온 경우만): "비회원으로 바로 구매"를 카카오 버튼 바로 아래로. 원래 맨 아래(854px, 첫 화면 밖) 버튼은 그대로 둠
+  //  ② 주문서: 기본 결제수단 무통장입금 → 신용카드, 무통장입금은 맨 뒤로(고객이 이미 바꾼 경우는 안 건드림)
+  try {
+    var path = location.pathname;
+    if (/\/member\/login\.html$/.test(path) && /(noMember=1|noMemberOrder)/.test(location.search) && /orderform/.test(decodeURIComponent(location.search))) {
+      var tryLogin = function (n) {
+        // 스킨에 숨은 견본(a.btnKakao.wp-sample)이 먼저 있음 → 화면에 보이는 진짜 카카오 버튼을 고른다
+        var kakao = [].filter.call(document.querySelectorAll('a.btnKakao'), function (e) { return !e.classList.contains('wp-sample') && e.getClientRects().length; })[0];
+        var guest = document.querySelector('a.btnNonmember');
+        if (!kakao || !guest) { if (n < 40) setTimeout(function () { tryLogin(n + 1); }, 150); return; }
+        if (document.querySelector('.kp2-guest')) return;
+        var st = document.createElement('style');
+        st.textContent = '.kp2-guest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;margin:10px 0 0;border:1.5px solid #1E2A5C;border-radius:6px;background:#fff;color:#1E2A5C;text-decoration:none;box-sizing:border-box}' +
+          '.kp2-guest b{font-size:17px;font-weight:800;line-height:1.3}.kp2-guest span{font-size:13px;color:#4F5A56;line-height:1.3}';
+        document.head.appendChild(st);
+        var a = document.createElement('a');
+        a.className = 'kp2-guest'; a.href = guest.getAttribute('href') || '#none';
+        a.innerHTML = '<b>비회원으로 바로 구매하기</b><span>회원가입 없이 주문할 수 있어요</span>';
+        a.addEventListener('click', function (e) { e.preventDefault(); guest.click(); });
+        kakao.parentNode.insertBefore(a, kakao.nextSibling);
+      };
+      tryLogin(0);
+    }
+    if (/\/order\/orderform\.html$/.test(path)) {
+      var tryPay = function (n) {
+        var cash = document.getElementById('addr_paymethod0');
+        var card = document.querySelector('input[name="addr_paymethod"][value="card"]');
+        if (!cash || !card) { if (n < 40) setTimeout(function () { tryPay(n + 1); }, 200); return; }
+        if (window.__kp2Pay) return; window.__kp2Pay = true;
+        var box = cash.closest('.inner');
+        var span = function (v) { var i = box.querySelector('input[name="addr_paymethod"][value="' + v + '"]'); return i ? i.closest('.ec-base-label') : null; };
+        // 순서 = 신용카드, 네이버페이, 계좌이체, 에스크로(가상계좌), 무통장입금
+        ['card', 'naverpay', 'tcash', 'icash', 'cash'].forEach(function (v) { var s = span(v); if (s) box.appendChild(s); });
+        var checked = box.querySelector('input[name="addr_paymethod"]:checked');
+        if (!checked || checked.value === 'cash') {
+          var lb = document.querySelector('label[for="' + card.id + '"]');
+          (lb || card).click();
+        }
+      };
+      tryPay(0);
+    }
+  } catch (e) {}
+})();
