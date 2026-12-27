@@ -345,6 +345,10 @@
     ".kpb2p .rt{font-size:28px;font-weight:700;color:#C62F2F;letter-spacing:-.02em}",
     ".kpb2p .pr{font-size:28px;font-weight:700;color:#16181D;letter-spacing:-.02em}",
     ".kpb2p .pill{font-size:13px;font-weight:700;color:#fff;background:#23403B;border-radius:99px;padding:4px 10px}",
+    ".kpb2p .gift{display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;margin:12px 0 0 !important;padding:11px 14px;background:#FFF1EF;border:1px solid #F4C9C4;border-radius:12px;font-size:16px;font-weight:700;line-height:1.35;color:#C62F2F;letter-spacing:-.03em}",
+    ".kpb2p .gift svg{flex:none;width:20px;height:20px;margin-right:3px}",
+    ".kpb2p .gift span,.kpb2p .gift b{white-space:nowrap}",
+    ".kpb2p .gift b{font-weight:800}",
     ".kpb-sub.kp2-promise{font-size:19px !important;font-weight:700 !important;line-height:1.55 !important;color:#16181D !important;margin-top:10px !important}",
     ".kpb-sub.kp2-promise img{height:29px;width:auto;vertical-align:-8px;margin:0 -4px 0 -6px}",
     ".kp2b .half{background:#C62F2F;color:#fff;border-radius:18px;padding:24px 18px 22px;text-align:center;box-shadow:0 10px 24px rgba(198,47,47,.28)}",
@@ -732,14 +736,14 @@
     }
     btn.click();
   }
-  // 가격 = 정가 취소선 / 할인율 + 판매가 + "이 광고 전용" (원래 숨겨 둔 반값 표시를 다시 보여줌)
+  // 가격 = 정가 취소선 / 할인율 + 판매가 + "이 광고 전용" (원래 숨겨 둔 반값 표시를 다시 보여줌) + 밑에 "이 광고에서만 전용 부스터젤 무료증정" 띠(12/27 태훈)
   function buildPrice2() {
     var pp = document.querySelector('.xans-product-detail .productArea .prod_price');
     if (!pp) return false;
     if (pp.nextElementSibling && pp.nextElementSibling.classList.contains('kpb2p')) return true;
     var x = prices();
     pp.classList.add('kpdp-hide');
-    var b = el('div', 'kpb2p', '<s>' + pspan('o', x.O) + '</s><div class="r"><b class="rt">' + pspan('r', x.R) + '</b><b class="pr">' + pspan('p', x.P) + '</b><span class="pill">이 광고 전용</span></div>');
+    var b = el('div', 'kpb2p', '<s>' + pspan('o', x.O) + '</s><div class="r"><b class="rt">' + pspan('r', x.R) + '</b><b class="pr">' + pspan('p', x.P) + '</b><span class="pill">이 광고 전용</span></div><p class="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-5-1.5a1.2 1.2 0 1 1 0 2.5h-2V7a1.5 1.5 0 0 1 2-1.5ZM9 5.5A1.5 1.5 0 0 1 11 7v1H9a1.2 1.2 0 1 1 0-2.5ZM5 9h6v1H5Zm2 3h4v7H7Zm6 7v-7h4v7Zm6-9h-6V9h6Z"/></svg><span>이 광고에서만</span> <b>전용 부스터젤 무료증정</b></p>');
     pp.parentNode.insertBefore(b, pp.nextSibling);
     return true;
   }
