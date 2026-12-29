@@ -466,7 +466,8 @@
         po.classList.add('km-opt-show');
       });
     }
-    [1500, 3000, 6000].forEach(function (ms) { setTimeout(check, ms); });
+    // 2026-12-29: 이 파일은 페이지가 다 뜬 뒤(5~7초)에 불린다 → custom_opt.js는 이미 끝났으니 바로 확인하고, 늦는 경우만 뒤에서 다시 본다
+    [0, 500, 1500, 3000, 6000].forEach(function (ms) { setTimeout(check, ms); });
   } catch (e) {}
 })();
 (function () {
