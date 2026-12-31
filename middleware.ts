@@ -36,6 +36,8 @@ export default async function middleware(req: Request) {
     url.pathname === "/kinemedical-fix.js" ||
     // 키네펜 448 상세 v29 상단 갤러리 스크립트·영상 (카페24 업로더 mp4 불가 → 외부 호스팅)
     url.pathname.startsWith("/kinepen-pdp/") ||
+    // 새 자사몰(v70) 배경 영상 mp4 — 카페24 업로더 mp4 불가
+    url.pathname.startsWith("/am70/") ||
     url.pathname === "/careers" ||
     url.pathname === "/careers.html" ||
     url.pathname === "/careers-culture" ||
